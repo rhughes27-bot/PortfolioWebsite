@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade Machine | Ryan Hughes CS Tools</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        },
+                        arcade: {
+                            neonGreen: '#00ff66',
+                            neonPink: '#ff007f',
+                            neonCyan: '#00f0ff',
+                            neonYellow: '#ffea00',
+                            neonPurple: '#a855f7',
+                        },
+                        darkbg: '#0b0f19',
+                        darkcard: '#111827',
+                        darkborder: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5563;
+        }
+
+        .crt-overlay::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            z-index: 20;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+            border-radius: 1rem;
+        }
+
+        .font-arcade {
+            font-family: 'Press Start 2P', monospace;
+        }
+
+        .dpad-btn:active {
+            transform: scale(0.92);
+            background-color: rgba(34, 197, 94, 0.3) !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-darkbg text-gray-800 dark:text-gray-100 font-sans transition-colors duration-300 relative overflow-x-hidden min-h-screen flex flex-col justify-between">
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navigation Header -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-white/80 dark:bg-darkbg/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <a href="index.html" class="flex items-center space-x-2 text-xl font-bold font-mono tracking-tight text-gray-900 dark:text-white group">
+                    <span class="text-brand-500 font-extrabold">&lt;</span>
+                    <span class="group-hover:text-brand-500 transition-colors">RyanHughes</span>
+                    <span class="text-brand-500 font-extrabold">/&gt;</span>
+                </a>
+                <span class="text-gray-400 dark:text-gray-600 font-mono text-xs hidden sm:inline">|</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20 font-semibold hidden sm:inline-block">
+                    <i class="fas fa-gamepad text-brand-500 mr-1"></i> Arcade Machine
+                </span>
+            </div>
+
+            <nav class="hidden md:flex items-center space-x-6 text-xs font-mono font-medium">
+                <a href="#arcadeStudio" class="hover:text-brand-500 transition-colors">Arcade Studio</a>
+                <a href="#arcadeCatalog" class="hover:text-brand-500 transition-colors">Game Library</a>
+                <a href="converter.html" class="hover:text-brand-500 transition-colors">Base Converter</a>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-brand-500 hover:text-white dark:hover:bg-brand-500 transition-colors flex items-center gap-2">
+                    <i class="fas fa-arrow-left"></i> Portfolio
+                </a>
+                <button id="themeToggleBtn" aria-label="Toggle Theme" class="p-2 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors focus:outline-none">
+                    <i id="themeIcon" class="fas fa-moon text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="pt-24 pb-16 flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full space-y-10">
+
+        <!-- Header Hero Banner -->
+        <section class="text-center space-y-3 pt-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20">
+                <i class="fas fa-dice text-brand-500"></i> Interactive Web Browser Games Hub
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-gray-900 dark:text-white tracking-tight">
+                The <span class="bg-gradient-to-r from-brand-500 via-emerald-400 to-teal-400 bg-clip-text text-transparent">Arcade Machine</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                Classic retro web games built right into the browser. Test your reflexes, chase top high scores, and unlock custom arcade achievements.
+            </p>
+        </section>
+
+        <!-- GAME SELECTOR TABS -->
+        <div class="flex flex-wrap items-center justify-center gap-2 font-mono text-xs" id="gameSelectorBar">
+            <button id="tabPacman" class="game-tab-btn px-4 py-2.5 rounded-xl font-bold bg-brand-500 text-white shadow-lg shadow-brand-500/20 flex items-center gap-2 transition-all" data-game="pacman">
+                <i class="fas fa-ghost text-yellow-300"></i> 01. Cyber Pac-Man
+            </button>
+            <button id="tabSnake" class="game-tab-btn px-4 py-2.5 rounded-xl font-medium bg-gray-200 dark:bg-darkcard text-gray-600 dark:text-gray-400 hover:text-white flex items-center gap-2 transition-all" data-game="snake">
+                <i class="fas fa-staff-snake text-brand-400"></i> 02. Cyber Snake
+            </button>
+            <button class="px-4 py-2.5 rounded-xl font-medium bg-gray-200/60 dark:bg-darkcard/50 text-gray-400 dark:text-gray-600 cursor-not-allowed flex items-center gap-2">
+                <i class="fas fa-cubes text-sm"></i> 03. Brick Breaker (Soon)
+            </button>
+            <button class="px-4 py-2.5 rounded-xl font-medium bg-gray-200/60 dark:bg-darkcard/50 text-gray-400 dark:text-gray-600 cursor-not-allowed flex items-center gap-2">
+                <i class="fas fa-rocket text-sm"></i> 04. Space Defender (Soon)
+            </button>
+        </div>
+
+        <!-- MAIN FEATURED GAME STUDIO -->
+        <section id="arcadeStudio" class="bg-white dark:bg-darkcard rounded-2xl border border-gray-200 dark:border-gray-800 shadow-2xl p-6 sm:p-8 space-y-6 relative overflow-hidden">
+            
+            <!-- Game Studio Top Bar -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-gray-200 dark:border-gray-800">
+                <div>
+                    <h2 id="studioTitle" class="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                        <i class="fas fa-ghost text-yellow-400"></i> Cyber Pac-Man
+                    </h2>
+                    <p id="studioDesc" class="text-xs text-gray-500 dark:text-gray-400 font-mono mt-1">
+                        Use Arrow Keys or WASD to navigate. Eat dots, collect power pellets, and dodge ghosts!
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button id="toggleGridBtn" class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-brand-500 hover:text-white transition-all flex items-center gap-1.5">
+                        <i class="fas fa-border-all text-brand-500"></i> Grid: <span id="gridStatusText" class="text-brand-500 dark:text-brand-400 font-bold">ON</span>
+                    </button>
+                    <button id="toggleCrtBtn" class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-brand-500 hover:text-white transition-all flex items-center gap-1.5">
+                        <i class="fas fa-tv"></i> CRT Scanlines: <span id="crtStatusText" class="text-brand-500 dark:text-brand-400 font-bold">ON</span>
+                    </button>
+                    <button id="toggleSfxBtn" class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-brand-500 hover:text-white transition-all flex items-center gap-1.5">
+                        <i id="sfxIcon" class="fas fa-volume-high text-brand-500"></i> SFX
+                    </button>
+                </div>
+            </div>
+
+            <!-- Arcade Game Canvas Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- GAME CANVAS CONTAINER -->
+                <div class="lg:col-span-7 flex flex-col items-center justify-center space-y-4">
+                    
+                    <div id="canvasWrapper" class="relative crt-overlay bg-gray-950 border-2 border-brand-500/40 rounded-2xl shadow-2xl overflow-hidden w-full max-w-[475px] aspect-[19/21] flex items-center justify-center">
+                        
+                        <canvas id="gameCanvas" width="475" height="525" class="w-full h-full block select-none touch-none bg-gray-950"></canvas>
+
+                        <!-- Start / Game Over Overlay Modal -->
+                        <div id="gameOverlay" class="absolute inset-0 bg-gray-950/90 backdrop-blur-sm z-30 flex flex-col items-center justify-center p-6 text-center font-mono space-y-4 transition-all">
+                            <div id="overlayIconBox" class="p-3 rounded-2xl bg-brand-500/10 border border-brand-500/20 text-yellow-400 text-3xl animate-bounce">
+                                <i id="overlayIcon" class="fas fa-ghost"></i>
+                            </div>
+                            <h3 id="overlayTitle" class="text-2xl font-bold text-white tracking-wider font-arcade">CYBER PAC-MAN</h3>
+                            <p id="overlaySubtext" class="text-xs text-gray-400 max-w-xs">Press start or tap any arrow key to begin!</p>
+                            
+                            <div id="scoreRecapBox" class="hidden grid grid-cols-2 gap-4 w-full max-w-xs bg-gray-900/80 p-3 rounded-xl border border-gray-800 text-xs">
+                                <div>
+                                    <span class="text-gray-500 block">Final Score</span>
+                                    <span id="recapFinalScore" class="text-brand-400 text-base font-bold">0</span>
+                                </div>
+                                <div>
+                                    <span id="recapSecondaryLabel" class="text-gray-500 block">Dots Cleared</span>
+                                    <span id="recapSecondaryVal" class="text-amber-400 text-base font-bold">0</span>
+                                </div>
+                            </div>
+
+                            <button id="startGameBtn" class="px-6 py-3 rounded-xl text-xs font-bold font-mono uppercase tracking-wider text-white bg-brand-500 hover:bg-brand-600 shadow-lg shadow-brand-500/30 transition-all transform hover:scale-105">
+                                <i class="fas fa-play mr-1.5"></i> Start Game
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Touch D-Pad Controls -->
+                    <div class="w-full max-w-[320px] bg-gray-100 dark:bg-gray-900/80 p-4 rounded-2xl border border-gray-200 dark:border-gray-800 flex flex-col items-center gap-2 font-mono text-xs sm:hidden">
+                        <span class="text-[10px] text-gray-500 uppercase tracking-wider font-bold mb-1">Touch D-Pad Controls</span>
+                        <button id="dpadUp" class="dpad-btn w-12 h-12 rounded-xl bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-700 flex items-center justify-center text-lg">
+                            <i class="fas fa-chevron-up"></i>
+                        </button>
+                        <div class="flex items-center justify-center gap-6 w-full">
+                            <button id="dpadLeft" class="dpad-btn w-12 h-12 rounded-xl bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-700 flex items-center justify-center text-lg">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button id="dpadDown" class="dpad-btn w-12 h-12 rounded-xl bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-700 flex items-center justify-center text-lg">
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <button id="dpadRight" class="dpad-btn w-12 h-12 rounded-xl bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-700 flex items-center justify-center text-lg">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- DASHBOARD & GAME SETTINGS -->
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- Live Score & Stats Card -->
+                    <div class="bg-gray-900 rounded-2xl p-5 border border-gray-800 text-white font-mono space-y-4 shadow-inner">
+                        <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+                            <span class="text-xs uppercase tracking-wider text-gray-400">Current Score</span>
+                            <span id="liveScore" class="text-3xl font-extrabold text-brand-400 font-arcade">0000</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 text-xs">
+                            <div class="p-3 bg-gray-950/80 rounded-xl border border-gray-800">
+                                <span class="text-gray-500 block mb-1">High Score</span>
+                                <span id="highScoreVal" class="text-amber-400 text-lg font-bold">0</span>
+                            </div>
+                            <div class="p-3 bg-gray-950/80 rounded-xl border border-gray-800">
+                                <span id="secondaryStatLabel" class="text-gray-500 block mb-1">Lives Remaining</span>
+                                <span id="secondaryStatVal" class="text-red-400 text-lg font-bold">❤️❤️❤️</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-gray-950/80 rounded-xl border border-gray-800 flex items-center justify-between text-xs">
+                            <span class="text-gray-400">Active Status:</span>
+                            <span id="activeEffectBadge" class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-gray-800 text-gray-400">Normal</span>
+                        </div>
+                    </div>
+
+                    <!-- Snake Specific Customization Controls (Hidden when Pac-Man active) -->
+                    <div id="snakeSettingsGroup" class="hidden space-y-4 font-mono text-xs">
+                        <h3 class="font-bold uppercase text-gray-500 tracking-wider">Snake Customization</h3>
+
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 mb-1.5 font-bold">Wall Collision Mode:</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button class="snake-mode-btn px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-800 font-semibold transition-all bg-brand-500 text-white" data-mode="classic">Classic (Solid)</button>
+                                <button class="snake-mode-btn px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-800 font-semibold transition-all text-gray-600 dark:text-gray-400 hover:text-white" data-mode="wrap">Portal (Wrap)</button>
+                                <button class="snake-mode-btn px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-800 font-semibold transition-all text-gray-600 dark:text-gray-400 hover:text-white" data-mode="maze">Maze (Obstacles)</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 dark:text-gray-300 mb-1.5 font-bold">Speed / Difficulty:</label>
+                            <div class="grid grid-cols-4 gap-2">
+                                <button class="snake-speed-btn px-2.5 py-2 rounded-xl border border-gray-200 dark:border-gray-800 font-semibold transition-all text-gray-600 dark:text-gray-400 hover:text-white" data-speed="140">Casual</button>
+                                <button class="snake-speed-btn px-2.5 py-2 rounded-xl border border-gray-200 dark:border-gray-800 font-semibold transition-all bg-brand-500 text-white" data-speed="100">Normal</button>
+                                <button class="snake-speed-btn px-2.5 py-2 rounded-xl border border-gray-200 dark:border-gray-800 font-semibold transition-all text-gray-600 dark:text-gray-400 hover:text-white" data-speed="70">Hard</button>
+                                <button class="snake-speed-btn px-2.5 py-2 rounded-xl border border-gray-200 dark:border-gray-800 font-semibold transition-all text-gray-600 dark:text-gray-400 hover:text-white" data-speed="45">Turbo</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Controls -->
+                    <div class="flex items-center gap-3">
+                        <button id="pauseGameBtn" class="flex-1 py-3 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-brand-500 hover:text-white text-gray-700 dark:text-gray-300 font-mono text-xs font-bold transition-all flex items-center justify-center gap-2">
+                            <i id="pauseIcon" class="fas fa-pause"></i> <span id="pauseBtnText">Pause</span>
+                        </button>
+                        <button id="resetStatsBtn" class="px-4 py-3 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-red-500 hover:text-white text-gray-700 dark:text-gray-300 font-mono text-xs font-bold transition-all" title="Reset High Score">
+                            <i class="fas fa-rotate"></i> Reset
+                        </button>
+                    </div>
+
+                    <!-- Item Legend -->
+                    <div id="itemLegendBox" class="p-4 bg-gray-50 dark:bg-gray-900/50 rounded-xl border border-gray-200 dark:border-gray-800 font-mono text-[11px] space-y-2 text-gray-600 dark:text-gray-400">
+                        <div id="legendTitle" class="font-bold uppercase tracking-wider text-gray-500 mb-1">Pac-Man Rules &amp; Elements</div>
+                        <div id="legendItemsGrid" class="grid grid-cols-2 gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-200 inline-block"></span>
+                                <span>Pac-Dot (+10 pts)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3.5 h-3.5 rounded-full bg-yellow-400 inline-block animate-pulse"></span>
+                                <span>Power Pellet (+50 pts)</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                                <span>Blinky / Ghosts</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-blue-500 inline-block"></span>
+                                <span>Frightened Ghost (+200)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ARCADE CATALOG & LIBRARY -->
+        <section id="arcadeCatalog" class="space-y-6">
+            <div>
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                    <i class="fas fa-layer-group text-brand-500"></i> Arcade Machine Library
+                </h3>
+                <p class="text-xs text-gray-500 dark:text-gray-400 font-mono mt-1">Explore all games in the suite. More games coming in future updates!</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Game 1: Pac-Man -->
+                <div class="bg-white dark:bg-darkcard p-5 rounded-2xl border-2 border-brand-500 shadow-lg relative flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-mono font-bold text-brand-500 uppercase">Available Now</span>
+                            <span class="p-2 rounded-xl bg-yellow-500/10 text-yellow-400 text-lg"><i class="fas fa-ghost"></i></span>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 dark:text-white">Cyber Pac-Man</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                            Classic arcade maze runner with tile physics, ghost pathfinding AI, power pellets, and synthesized retro sound effects.
+                        </p>
+                    </div>
+                    <button onclick="switchActiveGame('pacman')" class="mt-4 w-full py-2 rounded-xl bg-brand-500 text-white font-mono text-xs font-bold text-center block hover:bg-brand-600 transition-colors">
+                        Play Pac-Man
+                    </button>
+                </div>
+
+                <!-- Game 2: Snake -->
+                <div class="bg-white dark:bg-darkcard p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm relative flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-mono font-bold text-brand-500 uppercase">Available Now</span>
+                            <span class="p-2 rounded-xl bg-brand-500/10 text-brand-500 text-lg"><i class="fas fa-staff-snake"></i></span>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 dark:text-white">Cyber Snake</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                            Classic retro snake game with power-ups, CRT effects, customizable speeds, and alignment grid overlay.
+                        </p>
+                    </div>
+                    <button onclick="switchActiveGame('snake')" class="mt-4 w-full py-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-brand-500 hover:text-white font-mono text-xs font-bold text-center block transition-colors">
+                        Play Snake
+                    </button>
+                </div>
+
+                <!-- Game 3: Brick Breaker -->
+                <div class="bg-white dark:bg-darkcard p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm relative flex flex-col justify-between opacity-75">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-mono font-bold text-gray-400 uppercase">In Development</span>
+                            <span class="p-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-400 text-lg"><i class="fas fa-cubes"></i></span>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 dark:text-white">Neon Brick Breaker</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                            Break arcade bricks with physics ball bouncing, multi-ball drops, paddle extensions, and laser power-ups.
+                        </p>
+                    </div>
+                    <button disabled class="mt-4 w-full py-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-400 font-mono text-xs font-bold cursor-not-allowed">
+                        Coming Soon
+                    </button>
+                </div>
+
+                <!-- Game 4: Space Defender -->
+                <div class="bg-white dark:bg-darkcard p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm relative flex flex-col justify-between opacity-75">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-mono font-bold text-gray-400 uppercase">In Development</span>
+                            <span class="p-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-400 text-lg"><i class="fas fa-rocket"></i></span>
+                        </div>
+                        <h4 class="text-lg font-bold text-gray-900 dark:text-white">Space Defender</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                            Defend your starship against waves of incoming pixel aliens with fast particle laser cannons and shield powerups.
+                        </p>
+                    </div>
+                    <button disabled class="mt-4 w-full py-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-400 font-mono text-xs font-bold cursor-not-allowed">
+                        Coming Soon
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-900 text-gray-400 font-mono text-xs border-t border-gray-800 text-center">
+        <div class="max-w-7xl mx-auto px-4 space-y-2">
+            <p>Designed &amp; Engineered by <a href="index.html" class="text-brand-400 hover:underline font-bold">Ryan Hughes</a> &copy; 2026</p>
+            <p class="text-gray-500">Arcade Machine Web Engine | Built with HTML5 Canvas &amp; Tailwind CSS</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Engine -->
+    <script>
+        // --- 1. Theme Switcher Logic ---
+        const themeToggleBtn = document.getElementById("themeToggleBtn");
+        const themeIcon = document.getElementById("themeIcon");
+
+        function setTheme(isDark) {
+            if (isDark) {
+                document.documentElement.classList.add("dark");
+                themeIcon.className = "fas fa-sun text-yellow-400 text-lg";
+                localStorage.setItem("theme", "dark");
+            } else {
+                document.documentElement.classList.remove("dark");
+                themeIcon.className = "fas fa-moon text-gray-600 text-lg";
+                localStorage.setItem("theme", "light");
+            }
+        }
+
+        themeToggleBtn.addEventListener("click", () => {
+            const isDark = !document.documentElement.classList.contains("dark");
+            setTheme(isDark);
+        });
+
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            setTheme(true);
+        } else {
+            setTheme(false);
+        }
+
+        // --- 2. Toast Notification Helper ---
+        function showToast(message) {
+            const toastContainer = document.getElementById("toastContainer");
+            const toast = document.createElement("div");
+            toast.className = "pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl bg-gray-900 text-white text-xs font-mono shadow-2xl border border-gray-800 transform translate-y-5 opacity-0 transition-all duration-300";
+            toast.innerHTML = `
+                <i class="fas fa-gamepad text-brand-400 text-base"></i>
+                <span>${message}</span>
+            `;
+            toastContainer.appendChild(toast);
+
+            setTimeout(() => toast.classList.remove("translate-y-5", "opacity-0"), 10);
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-2");
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        // --- 3. Synthesized Web Audio API SFX Engine ---
+        let audioCtx = null;
+        let sfxMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playSound(type) {
+            if (sfxMuted) return;
+            try {
+                initAudio();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'eat' || type === 'chomp') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(440, now + 0.08);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'powerup') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.setValueAtTime(500, now + 0.08);
+                    osc.frequency.setValueAtTime(700, now + 0.16);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'ghost_eat') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(400, now);
+                    osc.frequency.linearRampToValueAtTime(800, now + 0.15);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'turn') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(180, now);
+                    gain.gain.setValueAtTime(0.04, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.04);
+                    osc.start(now);
+                    osc.stop(now + 0.04);
+                } else if (type === 'die') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(350, now);
+                    osc.frequency.exponentialRampToValueAtTime(40, now + 0.45);
+                    gain.gain.setValueAtTime(0.25, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                }
+            } catch (e) {}
+        }
+
+        const toggleSfxBtn = document.getElementById("toggleSfxBtn");
+        const sfxIcon = document.getElementById("sfxIcon");
+        toggleSfxBtn.addEventListener("click", () => {
+            sfxMuted = !sfxMuted;
+            sfxIcon.className = sfxMuted ? "fas fa-volume-xmark text-red-400" : "fas fa-volume-high text-brand-500";
+            showToast(sfxMuted ? "Sound Effects Muted" : "Sound Effects Enabled");
+        });
+
+        // --- 4. ARCADE SUITE SHARED ENGINE & CANVAS ---
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let activeGame = 'pacman'; // 'pacman' or 'snake'
+        let showGrid = true;
+        let isRunning = false;
+        let isPaused = false;
+        let mainLoopTimer = null;
+
+        // Shared Overlay Elements
+        const gameOverlay = document.getElementById("gameOverlay");
+        const overlayTitle = document.getElementById("overlayTitle");
+        const overlaySubtext = document.getElementById("overlaySubtext");
+        const overlayIcon = document.getElementById("overlayIcon");
+        const overlayIconBox = document.getElementById("overlayIconBox");
+        const scoreRecapBox = document.getElementById("scoreRecapBox");
+        const recapFinalScore = document.getElementById("recapFinalScore");
+        const recapSecondaryLabel = document.getElementById("recapSecondaryLabel");
+        const recapSecondaryVal = document.getElementById("recapSecondaryVal");
+        const startGameBtn = document.getElementById("startGameBtn");
+        const pauseGameBtn = document.getElementById("pauseGameBtn");
+        const pauseBtnText = document.getElementById("pauseBtnText");
+        const pauseIcon = document.getElementById("pauseIcon");
+
+        // Stats Dashboard Elements
+        const liveScore = document.getElementById("liveScore");
+        const highScoreVal = document.getElementById("highScoreVal");
+        const secondaryStatLabel = document.getElementById("secondaryStatLabel");
+        const secondaryStatVal = document.getElementById("secondaryStatVal");
+        const activeEffectBadge = document.getElementById("activeEffectBadge");
+
+        // --- 5. PAC-MAN GAME ENGINE ---
+        const PAC_COLS = 19;
+        const PAC_ROWS = 21;
+        let pacTileSize = 25;
+
+        // Map layout: 1 = Wall, 2 = Dot, 3 = Power Pellet, 0 = Empty, 4 = Ghost House Door
+        const INITIAL_PAC_MAP = [
+            [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+            [1,2,2,2,2,2,2,2,2,1,2,2,2,2,2,2,2,2,1],
+            [1,3,1,1,2,1,1,1,2,1,2,1,1,1,2,1,1,3,1],
+            [1,2,1,1,2,1,1,1,2,1,2,1,1,1,2,1,1,2,1],
+            [1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1],
+            [1,2,1,1,2,1,2,1,1,1,1,1,2,1,2,1,1,2,1],
+            [1,2,2,2,2,1,2,2,2,1,2,2,2,1,2,2,2,2,1],
+            [1,1,1,1,2,1,1,1,0,1,0,1,1,1,2,1,1,1,1],
+            [0,0,0,1,2,1,0,0,0,0,0,0,0,1,2,1,0,0,0],
+            [1,1,1,1,2,1,0,1,1,4,1,1,0,1,2,1,1,1,1],
+            [0,0,0,0,2,0,0,1,0,0,0,1,0,0,2,0,0,0,0],
+            [1,1,1,1,2,1,0,1,1,1,1,1,0,1,2,1,1,1,1],
+            [0,0,0,1,2,1,0,0,0,0,0,0,0,1,2,1,0,0,0],
+            [1,1,1,1,2,1,0,1,1,1,1,1,0,1,2,1,1,1,1],
+            [1,2,2,2,2,2,2,2,2,1,2,2,2,2,2,2,2,2,1],
+            [1,2,1,1,2,1,1,1,2,1,2,1,1,1,2,1,1,2,1],
+            [1,3,2,1,2,2,2,2,2,0,2,2,2,2,2,1,2,3,1],
+            [1,1,2,1,2,1,2,1,1,1,1,1,2,1,2,1,2,1,1],
+            [1,2,2,2,2,1,2,2,2,1,2,2,2,1,2,2,2,2,1],
+            [1,2,1,1,1,1,1,1,2,1,2,1,1,1,1,1,1,2,1],
+            [1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1],
+            [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+        ];
+
+        let pacMap = [];
+        let pacman = { x: 9, y: 16, dir: { x: 0, y: 0 }, nextDir: { x: 0, y: 0 }, speed: 0.12, mouthAngle: 0.2, mouthSpeed: 0.04 };
+        let ghosts = [];
+        let pacScore = 0;
+        let pacLives = 3;
+        let dotsEatenCount = 0;
+        let totalDotsInMap = 0;
+        let frightenedTimer = 0;
+        let ghostEatCombo = 0;
+        let pacHighScore = parseInt(localStorage.getItem("arcade_pacman_highscore")) || 0;
+
+        function initPacmanGame() {
+            pacMap = INITIAL_PAC_MAP.map(row => [...row]);
+            totalDotsInMap = 0;
+            dotsEatenCount = 0;
+            
+            for (let r = 0; r < PAC_ROWS; r++) {
+                for (let c = 0; c < PAC_COLS; c++) {
+                    if (pacMap[r][c] === 2 || pacMap[r][c] === 3) {
+                        totalDotsInMap++;
+                    }
+                }
+            }
+
+            resetPacPositions();
+            pacScore = 0;
+            pacLives = 3;
+            frightenedTimer = 0;
+            ghostEatCombo = 0;
+        }
+
+        // --- Updated Ghost Positions & House Timers ---
+        function resetPacPositions() {
+            pacman.x = 9;
+            pacman.y = 16;
+            pacman.dir = { x: 0, y: 0 };
+            pacman.nextDir = { x: 0, y: 0 };
+
+            ghosts = [
+                // Blinky starts outside at (9, 8) active immediately
+                { id: 'blinky', name: 'Blinky', color: '#ef4444', x: 9, y: 8, dir: { x: 1, y: 0 }, isFrightened: false, isEaten: false, inHouse: false, exitTimer: 0, target: { x: 9, y: 16 } },
+                // Pinky, Inky, and Clyde start inside the house at row y = 10 with staggered release timers
+                { id: 'pinky',  name: 'Pinky',  color: '#ec4899', x: 9, y: 10, dir: { x: 0, y: -1 }, isFrightened: false, isEaten: false, inHouse: true, exitTimer: 40, target: { x: 9, y: 16 } },
+                { id: 'inky',   name: 'Inky',   color: '#06b6d4', x: 8, y: 10, dir: { x: 0, y: -1 }, isFrightened: false, isEaten: false, inHouse: true, exitTimer: 180, target: { x: 9, y: 16 } },
+                { id: 'clyde',  name: 'Clyde',  color: '#f97316', x: 10, y: 10, dir: { x: 0, y: -1 }, isFrightened: false, isEaten: false, inHouse: true, exitTimer: 320, target: { x: 9, y: 16 } }
+            ];
+        }
+
+        function canMoveTo(tx, ty, allowGhostDoor = false) {
+            if (tx < 0 || tx >= PAC_COLS) return true; // Tunnels
+            if (ty < 0 || ty >= PAC_ROWS) return false;
+            let tile = pacMap[ty][tx];
+            if (tile === 1) return false; // Wall
+            if (tile === 4 && !allowGhostDoor) return false; // Ghost House Door
+            return true;
+        }
+
+        function updatePacmanPhysics() {
+            // 1. Instant Reversal handling
+            if (pacman.nextDir.x === -pacman.dir.x && pacman.nextDir.y === -pacman.dir.y && (pacman.nextDir.x || pacman.nextDir.y)) {
+                pacman.dir = { ...pacman.nextDir };
+            }
+
+            // 2. Tile Center Intersection Turn Queueing
+            let distToCenterX = Math.abs(pacman.x - Math.round(pacman.x));
+            let distToCenterY = Math.abs(pacman.y - Math.round(pacman.y));
+
+            if (distToCenterX <= pacman.speed / 2 && distToCenterY <= pacman.speed / 2) {
+                let rx = Math.round(pacman.x);
+                let ry = Math.round(pacman.y);
+
+                // Attempt turn if queued direction is valid
+                if (pacman.nextDir.x !== pacman.dir.x || pacman.nextDir.y !== pacman.dir.y) {
+                    let tx = rx + pacman.nextDir.x;
+                    let ty = ry + pacman.nextDir.y;
+                    if (canMoveTo(tx, ty)) {
+                        pacman.dir = { ...pacman.nextDir };
+                        pacman.x = rx;
+                        pacman.y = ry;
+                    }
+                }
+
+                // Stop at wall if facing collision ahead
+                let nextX = rx + pacman.dir.x;
+                let nextY = ry + pacman.dir.y;
+                if (!canMoveTo(nextX, nextY)) {
+                    pacman.x = rx;
+                    pacman.y = ry;
+                    pacman.dir = { x: 0, y: 0 };
+                }
+            }
+
+            // 3. Step position
+            pacman.x += pacman.dir.x * pacman.speed;
+            pacman.y += pacman.dir.y * pacman.speed;
+
+            // 4. Side Tunnel Wrap-Around
+            if (pacman.x < -0.5) pacman.x = PAC_COLS - 0.5;
+            if (pacman.x >= PAC_COLS - 0.5) pacman.x = -0.5;
+
+            // Mouth Animation
+            pacman.mouthAngle += pacman.mouthSpeed;
+            if (pacman.mouthAngle > 0.45 || pacman.mouthAngle < 0.05) {
+                pacman.mouthSpeed = -pacman.mouthSpeed;
+            }
+
+            // Dot & Power Pellet Eating Logic
+            let currTileX = Math.round(pacman.x);
+            let currTileY = Math.round(pacman.y);
+
+            if (currTileX >= 0 && currTileX < PAC_COLS && currTileY >= 0 && currTileY < PAC_ROWS) {
+                let tile = pacMap[currTileY][currTileX];
+                if (tile === 2) { // Normal Dot
+                    pacMap[currTileY][currTileX] = 0;
+                    pacScore += 10;
+                    dotsEatenCount++;
+                    playSound('chomp');
+                } else if (tile === 3) { // Power Pellet
+                    pacMap[currTileY][currTileX] = 0;
+                    pacScore += 50;
+                    dotsEatenCount++;
+                    frightenedTimer = 350; // ~7-8 seconds
+                    ghostEatCombo = 0;
+                    ghosts.forEach(g => { if (!g.isEaten) g.isFrightened = true; });
+                    playSound('powerup');
+                    triggerActiveEffect("Power Pellet Active! Eat Ghosts!", "bg-yellow-500/20 text-yellow-400 border border-yellow-500/30");
+                }
+            }
+
+            // Level Complete check
+            if (dotsEatenCount >= totalDotsInMap && totalDotsInMap > 0) {
+                showToast("Level Cleared! Reloading Maze...");
+                pacMap = INITIAL_PAC_MAP.map(row => [...row]);
+                dotsEatenCount = 0;
+                resetPacPositions();
+            }
+
+            if (pacScore > pacHighScore) {
+                pacHighScore = pacScore;
+                localStorage.setItem("arcade_pacman_highscore", pacHighScore);
+                highScoreVal.textContent = pacHighScore;
+            }
+        }
+
+        // --- Updated Ghost Movement, Exit, and Chasing Physics ---
+        function updateGhostsPhysics() {
+            if (frightenedTimer > 0) {
+                frightenedTimer--;
+                if (frightenedTimer === 0) {
+                    ghosts.forEach(g => g.isFrightened = false);
+                    triggerActiveEffect("Normal Mode", "bg-gray-800 text-gray-400");
+                }
+            }
+
+            let blinky = ghosts.find(g => g.id === 'blinky') || ghosts[0];
+
+            ghosts.forEach(g => {
+                // 1. Ghost House Exit & Bobbing Handler
+                if (g.inHouse) {
+                    if (g.exitTimer > 0) {
+                        g.exitTimer--;
+                        // Bob gently up and down inside the house while waiting
+                        g.y = 10 + Math.sin(Date.now() / 150 + (g.id === 'pinky' ? 0 : 1)) * 0.12;
+                        return;
+                    } else {
+                        // Exit Sequence: Move horizontally to center (x = 9), then step UP to (y = 8)
+                        let exitSpeed = 0.08;
+                        if (Math.abs(g.x - 9) > 0.05) {
+                            g.x += (g.x < 9 ? 1 : -1) * exitSpeed;
+                        } else {
+                            g.x = 9;
+                            g.y -= exitSpeed;
+                            if (g.y <= 8) {
+                                g.y = 8;
+                                g.inHouse = false; // Successfully exited house!
+                                g.dir = { x: -1, y: 0 };
+                            }
+                        }
+                        return;
+                    }
+                }
+
+                // 2. Eaten Ghost Returning Home
+                if (g.isEaten) {
+                    let eatenSpeed = 0.22;
+                    let distToCenterX = Math.abs(g.x - Math.round(g.x));
+                    let distToCenterY = Math.abs(g.y - Math.round(g.y));
+
+                    if (distToCenterX <= eatenSpeed / 2 && distToCenterY <= eatenSpeed / 2) {
+                        let rx = Math.round(g.x);
+                        let ry = Math.round(g.y);
+                        g.x = rx;
+                        g.y = ry;
+
+                        if (rx === 9 && ry === 8) {
+                            // Respawn inside ghost house
+                            g.isEaten = false;
+                            g.isFrightened = false;
+                            g.inHouse = true;
+                            g.exitTimer = 30; // Brief delay before exiting again
+                            return;
+                        }
+                    }
+                }
+
+                // 3. Active Maze Pathfinding & Navigation
+                let ghostSpeed = g.isEaten ? 0.22 : (g.isFrightened ? 0.07 : 0.10);
+
+                let distToCenterX = Math.abs(g.x - Math.round(g.x));
+                let distToCenterY = Math.abs(g.y - Math.round(g.y));
+
+                if (distToCenterX <= ghostSpeed / 2 && distToCenterY <= ghostSpeed / 2) {
+                    let rx = Math.round(g.x);
+                    let ry = Math.round(g.y);
+                    g.x = rx;
+                    g.y = ry;
+
+                    // Target Calculation based on individual Ghost Persona
+                    if (g.isEaten) {
+                        g.target = { x: 9, y: 8 };
+                    } else if (g.isFrightened) {
+                        g.target = { x: Math.floor(Math.random() * PAC_COLS), y: Math.floor(Math.random() * PAC_ROWS) };
+                    } else {
+                        let px = Math.round(pacman.x);
+                        let py = Math.round(pacman.y);
+                        let pdx = pacman.dir.x;
+                        let pdy = pacman.dir.y;
+
+                        if (g.id === 'blinky') {
+                            // Direct Chaser
+                            g.target = { x: px, y: py };
+                        } else if (g.id === 'pinky') {
+                            // Interceptor (4 tiles ahead of Pac-Man)
+                            g.target = { x: px + pdx * 4, y: py + pdy * 4 };
+                        } else if (g.id === 'inky') {
+                            // Flanker (Vectors off Blinky and Pac-Man)
+                            let pivotX = px + pdx * 2;
+                            let pivotY = py + pdy * 2;
+                            let bx = Math.round(blinky.x);
+                            let by = Math.round(blinky.y);
+                            g.target = { x: pivotX + (pivotX - bx), y: pivotY + (pivotY - by) };
+                        } else if (g.id === 'clyde') {
+                            // Shy / Patrol (Chases if far, retreats if close)
+                            let dist = Math.hypot(g.x - px, g.y - py);
+                            g.target = dist >= 8 ? { x: px, y: py } : { x: 1, y: 19 };
+                        }
+                    }
+
+                    // Direction Selection
+                    const possibleDirs = [
+                        { x: 0, y: -1 },
+                        { x: 0, y: 1 },
+                        { x: -1, y: 0 },
+                        { x: 1, y: 0 }
+                    ].filter(d => {
+                        if (d.x === -g.dir.x && d.y === -g.dir.y) return false; // Prevent back-tracking
+                        return canMoveTo(rx + d.x, ry + d.y, g.isEaten || ry === 9);
+                    });
+
+                    if (possibleDirs.length > 0) {
+                        possibleDirs.sort((a, b) => {
+                            let distA = Math.hypot((rx + a.x) - g.target.x, (ry + a.y) - g.target.y);
+                            let distB = Math.hypot((rx + b.x) - g.target.x, (ry + b.y) - g.target.y);
+                            return distA - distB;
+                        });
+                        g.dir = possibleDirs[0];
+                    } else {
+                        g.dir = { x: -g.dir.x, y: -g.dir.y };
+                    }
+                }
+
+                g.x += g.dir.x * ghostSpeed;
+                g.y += g.dir.y * ghostSpeed;
+
+                // Side Tunnel Wrap
+                if (g.x < -0.5) g.x = PAC_COLS - 0.5;
+                if (g.x >= PAC_COLS - 0.5) g.x = -0.5;
+
+                // Collision with Pac-Man (Only active outside the house)
+                if (!g.inHouse) {
+                    let hitDist = Math.hypot(g.x - pacman.x, g.y - pacman.y);
+                    if (hitDist < 0.6) {
+                        if (g.isFrightened && !g.isEaten) {
+                            g.isEaten = true;
+                            g.isFrightened = false;
+                            ghostEatCombo++;
+                            let points = Math.pow(2, ghostEatCombo) * 100;
+                            pacScore += points;
+                            playSound('ghost_eat');
+                            showToast(`Ate ${g.name}! +${points} pts!`);
+                        } else if (!g.isFrightened && !g.isEaten) {
+                            pacLives--;
+                            playSound('die');
+                            if (pacLives <= 0) {
+                                gameOver();
+                            } else {
+                                showToast(`Hit by ${g.name}! ${pacLives} Lives Left`);
+                                resetPacPositions();
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+            ghosts.forEach(g => {
+                let ghostSpeed = g.isEaten ? 0.22 : (g.isFrightened ? 0.07 : 0.10);
+
+                let distToCenterX = Math.abs(g.x - Math.round(g.x));
+                let distToCenterY = Math.abs(g.y - Math.round(g.y));
+
+                // AI Decision at tile center
+                if (distToCenterX <= ghostSpeed / 2 && distToCenterY <= ghostSpeed / 2) {
+                    let rx = Math.round(g.x);
+                    let ry = Math.round(g.y);
+                    g.x = rx;
+                    g.y = ry;
+
+                    // Respawn inside ghost house if eaten eyes returned home
+                    if (g.isEaten && rx === 9 && ry === 8) {
+                        g.isEaten = false;
+                        g.isFrightened = false;
+                    }
+
+                    // Target Calculation
+                    if (g.isEaten) {
+                        g.target = { x: 9, y: 8 };
+                    } else if (g.isFrightened) {
+                        g.target = { x: Math.floor(Math.random() * PAC_COLS), y: Math.floor(Math.random() * PAC_ROWS) };
+                    } else {
+                        if (g.id === 'blinky') g.target = { x: Math.round(pacman.x), y: Math.round(pacman.y) };
+                        else if (g.id === 'pinky') g.target = { x: Math.round(pacman.x) + pacman.dir.x * 4, y: Math.round(pacman.y) + pacman.dir.y * 4 };
+                        else if (g.id === 'inky') g.target = { x: Math.round(pacman.x) - pacman.dir.x * 2, y: Math.round(pacman.y) - pacman.dir.y * 2 };
+                        else g.target = { x: 2, y: 19 }; // Clyde scatter
+                    }
+
+                    // Evaluate possible direction choices (no 180 reverses unless trapped)
+                    const possibleDirs = [
+                        { x: 0, y: -1 },
+                        { x: 0, y: 1 },
+                        { x: -1, y: 0 },
+                        { x: 1, y: 0 }
+                    ].filter(d => {
+                        if (d.x === -g.dir.x && d.y === -g.dir.y) return false; // Prevent back-track
+                        return canMoveTo(rx + d.x, ry + d.y, g.isEaten || ry === 9);
+                    });
+
+                    if (possibleDirs.length > 0) {
+                        // Pick direction that minimizes distance to target
+                        possibleDirs.sort((a, b) => {
+                            let distA = Math.hypot((rx + a.x) - g.target.x, (ry + a.y) - g.target.y);
+                            let distB = Math.hypot((rx + b.x) - g.target.x, (ry + b.y) - g.target.y);
+                            return distA - distB;
+                        });
+                        g.dir = possibleDirs[0];
+                    } else {
+                        // Dead end: forced reverse
+                        g.dir = { x: -g.dir.x, y: -g.dir.y };
+                    }
+                }
+
+                g.x += g.dir.x * ghostSpeed;
+                g.y += g.dir.y * ghostSpeed;
+
+                // Collision with Pac-Man
+                let hitDist = Math.hypot(g.x - pacman.x, g.y - pacman.y);
+                if (hitDist < 0.6) {
+                    if (g.isFrightened && !g.isEaten) {
+                        g.isEaten = true;
+                        g.isFrightened = false;
+                        ghostEatCombo++;
+                        let points = Math.pow(2, ghostEatCombo) * 100;
+                        pacScore += points;
+                        playSound('ghost_eat');
+                        showToast(`Ate ${g.name}! +${points} pts!`);
+                    } else if (!g.isFrightened && !g.isEaten) {
+                        // Pac-Man hit by ghost
+                        pacLives--;
+                        playSound('die');
+                        if (pacLives <= 0) {
+                            gameOver();
+                        } else {
+                            showToast(`Hit by ${g.name}! ${pacLives} Lives Left`);
+                            resetPacPositions();
+                        }
+                    }
+                }
+            });
+        
+
+        function drawPacmanGame() {
+            ctx.fillStyle = "#030712";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            pacTileSize = canvas.width / PAC_COLS;
+
+            // 1. Grid lines
+            if (showGrid) {
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
+                ctx.lineWidth = 1;
+                for (let c = 0; c <= PAC_COLS; c++) {
+                    ctx.beginPath(); ctx.moveTo(c * pacTileSize, 0); ctx.lineTo(c * pacTileSize, canvas.height); ctx.stroke();
+                }
+                for (let r = 0; r <= PAC_ROWS; r++) {
+                    ctx.beginPath(); ctx.moveTo(0, r * pacTileSize); ctx.lineTo(canvas.width, r * pacTileSize); ctx.stroke();
+                }
+            }
+
+            // 2. Draw Maze
+            for (let r = 0; r < PAC_ROWS; r++) {
+                for (let c = 0; c < PAC_COLS; c++) {
+                    let tile = pacMap[r][c];
+                    let x = c * pacTileSize;
+                    let y = r * pacTileSize;
+
+                    if (tile === 1) { // Blue neon wall
+                        ctx.fillStyle = "#1e3a8a";
+                        ctx.strokeStyle = "#3b82f6";
+                        ctx.lineWidth = 2;
+                        ctx.beginPath();
+                        ctx.roundRect(x + 2, y + 2, pacTileSize - 4, pacTileSize - 4, 4);
+                        ctx.fill();
+                        ctx.stroke();
+                    } else if (tile === 4) { // Ghost door
+                        ctx.fillStyle = "#ec4899";
+                        ctx.fillRect(x, y + pacTileSize/2 - 2, pacTileSize, 4);
+                    } else if (tile === 2) { // Dot
+                        ctx.fillStyle = "#fef08a";
+                        ctx.beginPath();
+                        ctx.arc(x + pacTileSize / 2, y + pacTileSize / 2, 3, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else if (tile === 3) { // Power Pellet
+                        ctx.fillStyle = "#facc15";
+                        ctx.shadowColor = "#facc15";
+                        ctx.shadowBlur = 8;
+                        ctx.beginPath();
+                        ctx.arc(x + pacTileSize / 2, y + pacTileSize / 2, 6, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+                    }
+                }
+            }
+
+            // 3. Draw Pac-Man
+            ctx.save();
+            let pacCenterX = pacman.x * pacTileSize + pacTileSize / 2;
+            let pacCenterY = pacman.y * pacTileSize + pacTileSize / 2;
+            let angle = 0;
+            if (pacman.dir.x === 1) angle = 0;
+            else if (pacman.dir.x === -1) angle = Math.PI;
+            else if (pacman.dir.y === 1) angle = Math.PI / 2;
+            else if (pacman.dir.y === -1) angle = -Math.PI / 2;
+
+            ctx.fillStyle = "#facc15";
+            ctx.shadowColor = "#facc15";
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            ctx.arc(pacCenterX, pacCenterY, (pacTileSize / 2) - 2, angle + pacman.mouthAngle, angle + Math.PI * 2 - pacman.mouthAngle);
+            ctx.lineTo(pacCenterX, pacCenterY);
+            ctx.fill();
+            ctx.restore();
+
+            // 4. Draw Ghosts
+            ghosts.forEach(g => {
+                let gx = g.x * pacTileSize + pacTileSize / 2;
+                let gy = g.y * pacTileSize + pacTileSize / 2;
+                let radius = (pacTileSize / 2) - 2;
+
+                ctx.save();
+                if (g.isEaten) { // Eyes returning
+                    ctx.fillStyle = "#ffffff";
+                    ctx.beginPath(); ctx.arc(gx - 4, gy - 2, 3, 0, Math.PI * 2); ctx.fill();
+                    ctx.beginPath(); ctx.arc(gx + 4, gy - 2, 3, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = "#1e40af";
+                    ctx.beginPath(); ctx.arc(gx - 4 + g.dir.x, gy - 2 + g.dir.y, 1.5, 0, Math.PI * 2); ctx.fill();
+                    ctx.beginPath(); ctx.arc(gx + 4 + g.dir.x, gy - 2 + g.dir.y, 1.5, 0, Math.PI * 2); ctx.fill();
+                } else {
+                    ctx.fillStyle = g.isFrightened ? (frightenedTimer < 80 && Math.floor(frightenedTimer / 10) % 2 === 0 ? "#ffffff" : "#2563eb") : g.color;
+                    ctx.shadowColor = ctx.fillStyle;
+                    ctx.shadowBlur = 8;
+
+                    // Ghost head & body
+                    ctx.beginPath();
+                    ctx.arc(gx, gy - 2, radius, Math.PI, 0, false);
+                    ctx.lineTo(gx + radius, gy + radius);
+                    ctx.lineTo(gx - radius, gy + radius);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Eyes
+                    ctx.fillStyle = "#ffffff";
+                    ctx.beginPath(); ctx.arc(gx - 4, gy - 3, 3, 0, Math.PI * 2); ctx.fill();
+                    ctx.beginPath(); ctx.arc(gx + 4, gy - 3, 3, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = g.isFrightened ? "#facc15" : "#1e40af";
+                    ctx.beginPath(); ctx.arc(gx - 4 + g.dir.x, gy - 3 + g.dir.y, 1.5, 0, Math.PI * 2); ctx.fill();
+                    ctx.beginPath(); ctx.arc(gx + 4 + g.dir.x, gy - 3 + g.dir.y, 1.5, 0, Math.PI * 2); ctx.fill();
+                }
+                ctx.restore();
+            });
+        }
+
+        // --- 6. CYBER SNAKE GAME ENGINE ---
+        const SNAKE_GRID = 20;
+        let snakeTileSize = 25;
+
+        let snake = [];
+        let snakeDir = { x: 1, y: 0 };
+        let snakeNextDir = { x: 1, y: 0 };
+        let snakeFood = { x: 5, y: 5, type: 'normal' };
+        let snakeScore = 0;
+        let applesEaten = 0;
+        let snakeHighScore = parseInt(localStorage.getItem("arcade_snake_highscore")) || 0;
+        let snakeMode = 'classic';
+        let snakeSpeed = 100;
+        let snakeObstacles = [];
+        let snakeParticles = [];
+
+        function initSnakeGame() {
+            snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+            snakeDir = { x: 1, y: 0 };
+            snakeNextDir = { x: 1, y: 0 };
+            snakeScore = 0;
+            applesEaten = 0;
+            snakeParticles = [];
+
+            snakeObstacles = [];
+            if (snakeMode === 'maze') {
+                for (let i = 5; i <= 14; i++) {
+                    if (i !== 9 && i !== 10) {
+                        snakeObstacles.push({ x: i, y: 5 });
+                        snakeObstacles.push({ x: i, y: 14 });
+                    }
+                }
+            }
+
+            spawnSnakeFood();
+        }
+
+        function spawnSnakeFood() {
+            let valid = false;
+            let newX, newY;
+            while (!valid) {
+                newX = Math.floor(Math.random() * SNAKE_GRID);
+                newY = Math.floor(Math.random() * SNAKE_GRID);
+                let onSnake = snake.some(s => s.x === newX && s.y === newY);
+                let onObs = snakeObstacles.some(o => o.x === newX && o.y === newY);
+                if (!onSnake && !onObs) valid = true;
+            }
+
+            let r = Math.random();
+            let type = 'normal';
+            if (r > 0.85) type = 'gold';
+            else if (r > 0.72) type = 'speed';
+            else if (r > 0.62) type = 'shrink';
+
+            snakeFood = { x: newX, y: newY, type: type };
+        }
+
+        function updateSnakePhysics() {
+            snakeDir = { ...snakeNextDir };
+            let head = { x: snake[0].x + snakeDir.x, y: snake[0].y + snakeDir.y };
+
+            if (snakeMode === 'classic' || snakeMode === 'maze') {
+                if (head.x < 0 || head.x >= SNAKE_GRID || head.y < 0 || head.y >= SNAKE_GRID) {
+                    gameOver();
+                    return;
+                }
+            } else if (snakeMode === 'wrap') {
+                if (head.x < 0) head.x = SNAKE_GRID - 1;
+                if (head.x >= SNAKE_GRID) head.x = 0;
+                if (head.y < 0) head.y = SNAKE_GRID - 1;
+                if (head.y >= SNAKE_GRID) head.y = 0;
+            }
+
+            if (snakeObstacles.some(o => o.x === head.x && o.y === head.y) || snake.some(s => s.x === head.x && s.y === head.y)) {
+                gameOver();
+                return;
+            }
+
+            snake.unshift(head);
+
+            if (head.x === snakeFood.x && head.y === snakeFood.y) {
+                applesEaten++;
+                if (snakeFood.type === 'normal') {
+                    snakeScore += 10;
+                    playSound('eat');
+                } else if (snakeFood.type === 'gold') {
+                    snakeScore += 30;
+                    playSound('powerup');
+                    triggerActiveEffect("Gold Apple! (+30)", "bg-yellow-500/20 text-yellow-400 border border-yellow-500/30");
+                } else if (snakeFood.type === 'speed') {
+                    snakeScore += 15;
+                    playSound('powerup');
+                    triggerActiveEffect("Turbo Speed (+15)", "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30");
+                } else if (snakeFood.type === 'shrink') {
+                    snakeScore += 15;
+                    playSound('powerup');
+                    if (snake.length > 3) snake.pop();
+                    triggerActiveEffect("Shrink Snake (-2 Length)", "bg-purple-500/20 text-purple-400 border border-purple-500/30");
+                }
+
+                spawnSnakeFood();
+
+                if (snakeScore > snakeHighScore) {
+                    snakeHighScore = snakeScore;
+                    localStorage.setItem("arcade_snake_highscore", snakeHighScore);
+                    highScoreVal.textContent = snakeHighScore;
+                }
+            } else {
+                snake.pop();
+            }
+        }
+
+        function drawSnakeGame() {
+            ctx.fillStyle = "#030712";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            snakeTileSize = canvas.width / SNAKE_GRID;
+
+            if (showGrid) {
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+                ctx.lineWidth = 1;
+                for (let i = 0; i <= SNAKE_GRID; i++) {
+                    ctx.beginPath(); ctx.moveTo(i * snakeTileSize, 0); ctx.lineTo(i * snakeTileSize, canvas.height); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(0, i * snakeTileSize); ctx.lineTo(canvas.width, i * snakeTileSize); ctx.stroke();
+                }
+            }
+
+            ctx.fillStyle = "#4b5563";
+            snakeObstacles.forEach(obs => {
+                ctx.beginPath();
+                ctx.roundRect(obs.x * snakeTileSize + 2, obs.y * snakeTileSize + 2, snakeTileSize - 4, snakeTileSize - 4, 4);
+                ctx.fill();
+            });
+
+            // Draw Food
+            ctx.save();
+            ctx.fillStyle = snakeFood.type === 'gold' ? "#facc15" : (snakeFood.type === 'speed' ? "#06b6d4" : (snakeFood.type === 'shrink' ? "#a855f7" : "#ef4444"));
+            ctx.shadowColor = ctx.fillStyle;
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            ctx.arc(snakeFood.x * snakeTileSize + snakeTileSize / 2, snakeFood.y * snakeTileSize + snakeTileSize / 2, (snakeTileSize / 2) - 3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Draw Snake
+            snake.forEach((s, idx) => {
+                ctx.save();
+                ctx.fillStyle = idx === 0 ? "#4ade80" : `rgba(34, 197, 94, ${Math.max(0.3, 1 - (idx / snake.length) * 0.6)})`;
+                if (idx === 0) { ctx.shadowColor = "#22c55e"; ctx.shadowBlur = 10; }
+                ctx.beginPath();
+                ctx.roundRect(s.x * snakeTileSize + 1.5, s.y * snakeTileSize + 1.5, snakeTileSize - 3, snakeTileSize - 3, idx === 0 ? 6 : 4);
+                ctx.fill();
+                ctx.restore();
+            });
+        }
+
+        // --- 7. MASTER GAME LOOP & SWITCHER ---
+        function masterTick() {
+            if (!isRunning || isPaused) return;
+
+            if (activeGame === 'pacman') {
+                updatePacmanPhysics();
+                updateGhostsPhysics();
+                drawPacmanGame();
+            } else if (activeGame === 'snake') {
+                updateSnakePhysics();
+                drawSnakeGame();
+            }
+
+            syncDashboardUI();
+        }
+
+        function syncDashboardUI() {
+            if (activeGame === 'pacman') {
+                liveScore.textContent = pacScore.toString().padStart(4, '0');
+                highScoreVal.textContent = pacHighScore;
+                secondaryStatLabel.textContent = "Lives Remaining";
+                secondaryStatVal.textContent = "❤️".repeat(Math.max(0, pacLives));
+            } else {
+                liveScore.textContent = snakeScore.toString().padStart(4, '0');
+                highScoreVal.textContent = snakeHighScore;
+                secondaryStatLabel.textContent = "Apples Eaten";
+                secondaryStatVal.textContent = applesEaten;
+            }
+        }
+
+        function triggerActiveEffect(label, classes) {
+            activeEffectBadge.textContent = label;
+            activeEffectBadge.className = `px-2.5 py-1 rounded-md text-[10px] font-bold ${classes}`;
+        }
+
+        function switchActiveGame(game) {
+            activeGame = game;
+            isRunning = false;
+            if (mainLoopTimer) clearInterval(mainLoopTimer);
+
+            // Tab Styles
+            document.querySelectorAll(".game-tab-btn").forEach(b => {
+                b.className = "game-tab-btn px-4 py-2.5 rounded-xl font-medium bg-gray-200 dark:bg-darkcard text-gray-600 dark:text-gray-400 hover:text-white flex items-center gap-2 transition-all";
+            });
+
+            const snakeSettings = document.getElementById("snakeSettingsGroup");
+            const canvasWrapper = document.getElementById("canvasWrapper");
+
+            if (game === 'pacman') {
+                document.getElementById("tabPacman").className = "game-tab-btn px-4 py-2.5 rounded-xl font-bold bg-brand-500 text-white shadow-lg shadow-brand-500/20 flex items-center gap-2 transition-all";
+                document.getElementById("studioTitle").innerHTML = '<i class="fas fa-ghost text-yellow-400"></i> Cyber Pac-Man';
+                document.getElementById("studioDesc").textContent = 'Use Arrow Keys or WASD to navigate. Eat dots, collect power pellets, and dodge ghosts!';
+                overlayTitle.textContent = "CYBER PAC-MAN";
+                overlayIcon.className = "fas fa-ghost";
+                overlayIconBox.className = "p-3 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 text-3xl animate-bounce";
+                snakeSettings.classList.add("hidden");
+
+                canvas.width = 475;
+                canvas.height = 525;
+                canvasWrapper.style.aspectRatio = "19/21";
+
+                initPacmanGame();
+                drawPacmanGame();
+            } else if (game === 'snake') {
+                document.getElementById("tabSnake").className = "game-tab-btn px-4 py-2.5 rounded-xl font-bold bg-brand-500 text-white shadow-lg shadow-brand-500/20 flex items-center gap-2 transition-all";
+                document.getElementById("studioTitle").innerHTML = '<i class="fas fa-staff-snake text-brand-500"></i> Cyber Snake Arcade';
+                document.getElementById("studioDesc").textContent = 'Use Arrow Keys or WASD to navigate. Eat apples, collect power-ups, and avoid self-collision.';
+                overlayTitle.textContent = "CYBER SNAKE";
+                overlayIcon.className = "fas fa-staff-snake";
+                overlayIconBox.className = "p-3 rounded-2xl bg-brand-500/10 border border-brand-500/20 text-brand-400 text-3xl animate-bounce";
+                snakeSettings.classList.remove("hidden");
+
+                canvas.width = 500;
+                canvas.height = 500;
+                canvasWrapper.style.aspectRatio = "1/1";
+
+                initSnakeGame();
+                drawSnakeGame();
+            }
+
+            syncDashboardUI();
+            overlaySubtext.textContent = "Press start or tap any arrow key to begin!";
+            scoreRecapBox.classList.add("hidden");
+            startGameBtn.innerHTML = '<i class="fas fa-play mr-1.5"></i> Start Game';
+            gameOverlay.classList.remove("hidden");
+        }
+
+        function startGame() {
+            if (activeGame === 'pacman') initPacmanGame();
+            else initSnakeGame();
+
+            isRunning = true;
+            isPaused = false;
+            gameOverlay.classList.add("hidden");
+            pauseBtnText.textContent = "Pause";
+            pauseIcon.className = "fas fa-pause";
+
+            if (mainLoopTimer) clearInterval(mainLoopTimer);
+            let interval = activeGame === 'pacman' ? 25 : snakeSpeed;
+            mainLoopTimer = setInterval(masterTick, interval);
+        }
+
+        function gameOver() {
+            isRunning = false;
+            clearInterval(mainLoopTimer);
+            playSound('die');
+
+            overlayTitle.textContent = "GAME OVER";
+            overlaySubtext.textContent = "Better luck next time! Try again?";
+            recapFinalScore.textContent = activeGame === 'pacman' ? pacScore : snakeScore;
+            recapSecondaryLabel.textContent = activeGame === 'pacman' ? "Dots Cleared" : "Apples Eaten";
+            recapSecondaryVal.textContent = activeGame === 'pacman' ? dotsEatenCount : applesEaten;
+
+            scoreRecapBox.classList.remove("hidden");
+            startGameBtn.innerHTML = '<i class="fas fa-rotate mr-1.5"></i> Play Again';
+            gameOverlay.classList.remove("hidden");
+        }
+
+        function togglePause() {
+            if (!isRunning) return;
+            isPaused = !isPaused;
+            if (isPaused) {
+                pauseBtnText.textContent = "Resume";
+                pauseIcon.className = "fas fa-play";
+                overlayTitle.textContent = "PAUSED";
+                overlaySubtext.textContent = "Game paused. Click resume when ready.";
+                scoreRecapBox.classList.add("hidden");
+                startGameBtn.innerHTML = '<i class="fas fa-play mr-1.5"></i> Resume Game';
+                gameOverlay.classList.remove("hidden");
+            } else {
+                pauseBtnText.textContent = "Pause";
+                pauseIcon.className = "fas fa-pause";
+                gameOverlay.classList.add("hidden");
+            }
+        }
+
+        // --- 8. CONTROLS & EVENT LISTENERS ---
+        function handleDirectionInput(dx, dy) {
+            if (!isRunning) return;
+            if (activeGame === 'pacman') {
+                pacman.nextDir = { x: dx, y: dy };
+            } else if (activeGame === 'snake') {
+                if (snakeDir.x + dx !== 0 || snakeDir.y + dy !== 0) {
+                    snakeNextDir = { x: dx, y: dy };
+                    playSound('turn');
+                }
+            }
+        }
+
+        window.addEventListener("keydown", (e) => {
+            if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
+                e.preventDefault();
+            }
+
+            if (!isRunning && (e.code === "Space" || e.code === "Enter")) {
+                startGame();
+                return;
+            }
+
+            switch (e.code) {
+                case "ArrowUp": case "KeyW": handleDirectionInput(0, -1); break;
+                case "ArrowDown": case "KeyS": handleDirectionInput(0, 1); break;
+                case "ArrowLeft": case "KeyA": handleDirectionInput(-1, 0); break;
+                case "ArrowRight": case "KeyD": handleDirectionInput(1, 0); break;
+                case "KeyP": case "Space": togglePause(); break;
+            }
+        });
+
+        // D-Pad Handlers
+        document.getElementById("dpadUp").addEventListener("click", () => handleDirectionInput(0, -1));
+        document.getElementById("dpadDown").addEventListener("click", () => handleDirectionInput(0, 1));
+        document.getElementById("dpadLeft").addEventListener("click", () => handleDirectionInput(-1, 0));
+        document.getElementById("dpadRight").addEventListener("click", () => handleDirectionInput(1, 0));
+
+        // Touch Swipe Gestures
+        let touchStartX = 0, touchStartY = 0;
+        canvas.addEventListener("touchstart", (e) => {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        canvas.addEventListener("touchend", (e) => {
+            if (!isRunning) return;
+            let diffX = e.changedTouches[0].clientX - touchStartX;
+            let diffY = e.changedTouches[0].clientY - touchStartY;
+
+            if (Math.abs(diffX) > Math.abs(diffY)) {
+                if (diffX > 25) handleDirectionInput(1, 0);
+                else if (diffX < -25) handleDirectionInput(-1, 0);
+            } else {
+                if (diffY > 25) handleDirectionInput(0, 1);
+                else if (diffY < -25) handleDirectionInput(0, -1);
+            }
+        }, { passive: true });
+
+        // Tab Selector Events
+        document.querySelectorAll(".game-tab-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                let targetGame = e.currentTarget.getAttribute("data-game");
+                if (targetGame) switchActiveGame(targetGame);
+            });
+        });
+
+        startGameBtn.addEventListener("click", () => {
+            if (isPaused) togglePause();
+            else startGame();
+        });
+
+        pauseGameBtn.addEventListener("click", togglePause);
+
+        document.getElementById("resetStatsBtn").addEventListener("click", () => {
+            if (activeGame === 'pacman') {
+                localStorage.removeItem("arcade_pacman_highscore");
+                pacHighScore = 0;
+            } else {
+                localStorage.removeItem("arcade_snake_highscore");
+                snakeHighScore = 0;
+            }
+            syncDashboardUI();
+            showToast("High score reset successfully!");
+        });
+
+        // Snake Mode & Speed Handlers
+        document.querySelectorAll(".snake-mode-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                document.querySelectorAll(".snake-mode-btn").forEach(b => b.className = "snake-mode-btn px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-800 font-semibold transition-all text-gray-600 dark:text-gray-400 hover:text-white");
+                e.target.className = "snake-mode-btn px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-800 font-semibold transition-all bg-brand-500 text-white";
+                snakeMode = e.target.getAttribute("data-mode");
+                showToast(`Snake Mode: ${e.target.textContent}`);
+                if (isRunning && activeGame === 'snake') startGame();
+            });
+        });
+
+        document.querySelectorAll(".snake-speed-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                document.querySelectorAll(".snake-speed-btn").forEach(b => b.className = "snake-speed-btn px-2.5 py-2 rounded-xl border border-gray-200 dark:border-gray-800 font-semibold transition-all text-gray-600 dark:text-gray-400 hover:text-white");
+                e.target.className = "snake-speed-btn px-2.5 py-2 rounded-xl border border-gray-200 dark:border-gray-800 font-semibold transition-all bg-brand-500 text-white";
+                snakeSpeed = parseInt(e.target.getAttribute("data-speed"));
+                showToast(`Snake Speed: ${e.target.textContent}`);
+                if (isRunning && activeGame === 'snake') {
+                    clearInterval(mainLoopTimer);
+                    mainLoopTimer = setInterval(masterTick, snakeSpeed);
+                }
+            });
+        });
+
+        // CRT Toggle
+        document.getElementById("toggleCrtBtn").addEventListener("click", () => {
+            const canvasWrapper = document.getElementById("canvasWrapper");
+            const crtStatusText = document.getElementById("crtStatusText");
+            canvasWrapper.classList.toggle("crt-overlay");
+            const isCrt = canvasWrapper.classList.contains("crt-overlay");
+            crtStatusText.textContent = isCrt ? "ON" : "OFF";
+            crtStatusText.className = isCrt ? "text-brand-500 dark:text-brand-400 font-bold" : "text-gray-400 font-bold";
+        });
+
+        // Grid Toggle
+        document.getElementById("toggleGridBtn").addEventListener("click", () => {
+            const gridStatusText = document.getElementById("gridStatusText");
+            showGrid = !showGrid;
+            gridStatusText.textContent = showGrid ? "ON" : "OFF";
+            gridStatusText.className = showGrid ? "text-brand-500 dark:text-brand-400 font-bold" : "text-gray-400 font-bold";
+            showToast(showGrid ? "Alignment Grid Enabled" : "Grid Hidden");
+            if (!isRunning) {
+                if (activeGame === 'pacman') drawPacmanGame();
+                else drawSnakeGame();
+            }
+        });
+
+        // Initial Load
+        window.addEventListener("DOMContentLoaded", () => {
+            switchActiveGame('pacman');
+        });
+    </script>
+</body>
+</html>
