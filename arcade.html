@@ -93,9 +93,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <div class="flex items-center space-x-4">
                 <a href="index.html" class="flex items-center space-x-2 text-xl font-bold font-mono tracking-tight text-gray-900 dark:text-white group">
-                    <span class="text-brand-500 font-extrabold">&lt;</span>
+                    <span class="text-brand-500 font-extrabold"><</span>
                     <span class="group-hover:text-brand-500 transition-colors">RyanHughes</span>
-                    <span class="text-brand-500 font-extrabold">/&gt;</span>
+                    <span class="text-brand-500 font-extrabold">/></span>
                 </a>
                 <span class="text-gray-400 dark:text-gray-600 font-mono text-xs hidden sm:inline">|</span>
                 <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-500/20 font-semibold hidden sm:inline-block">
@@ -144,8 +144,8 @@
             <button id="tabSnake" class="game-tab-btn px-4 py-2.5 rounded-xl font-medium bg-gray-200 dark:bg-darkcard text-gray-600 dark:text-gray-400 hover:text-white flex items-center gap-2 transition-all" data-game="snake">
                 <i class="fas fa-staff-snake text-brand-400"></i> 02. Cyber Snake
             </button>
-            <button class="px-4 py-2.5 rounded-xl font-medium bg-gray-200/60 dark:bg-darkcard/50 text-gray-400 dark:text-gray-600 cursor-not-allowed flex items-center gap-2">
-                <i class="fas fa-cubes text-sm"></i> 03. Brick Breaker (Soon)
+            <button id="tabDonkeyKong" class="game-tab-btn px-4 py-2.5 rounded-xl font-medium bg-gray-200 dark:bg-darkcard text-gray-600 dark:text-gray-400 hover:text-white flex items-center gap-2 transition-all" data-game="donkeykong">
+                <i class="fas fa-hammer text-amber-400"></i> 03. Cyber Donkey Kong
             </button>
             <button class="px-4 py-2.5 rounded-xl font-medium bg-gray-200/60 dark:bg-darkcard/50 text-gray-400 dark:text-gray-600 cursor-not-allowed flex items-center gap-2">
                 <i class="fas fa-rocket text-sm"></i> 04. Space Defender (Soon)
@@ -215,20 +215,27 @@
                     </div>
 
                     <!-- Mobile Touch D-Pad Controls -->
-                    <div class="w-full max-w-[320px] bg-gray-100 dark:bg-gray-900/80 p-4 rounded-2xl border border-gray-200 dark:border-gray-800 flex flex-col items-center gap-2 font-mono text-xs sm:hidden">
-                        <span class="text-[10px] text-gray-500 uppercase tracking-wider font-bold mb-1">Touch D-Pad Controls</span>
-                        <button id="dpadUp" class="dpad-btn w-12 h-12 rounded-xl bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-700 flex items-center justify-center text-lg">
-                            <i class="fas fa-chevron-up"></i>
-                        </button>
-                        <div class="flex items-center justify-center gap-6 w-full">
-                            <button id="dpadLeft" class="dpad-btn w-12 h-12 rounded-xl bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-700 flex items-center justify-center text-lg">
-                                <i class="fas fa-chevron-left"></i>
-                            </button>
-                            <button id="dpadDown" class="dpad-btn w-12 h-12 rounded-xl bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-700 flex items-center justify-center text-lg">
-                                <i class="fas fa-chevron-down"></i>
-                            </button>
-                            <button id="dpadRight" class="dpad-btn w-12 h-12 rounded-xl bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-700 flex items-center justify-center text-lg">
-                                <i class="fas fa-chevron-right"></i>
+                    <div class="w-full max-w-[340px] bg-gray-100 dark:bg-gray-900/80 p-4 rounded-2xl border border-gray-200 dark:border-gray-800 flex flex-col items-center gap-2 font-mono text-xs sm:hidden">
+                        <span class="text-[10px] text-gray-500 uppercase tracking-wider font-bold mb-1">Touch Controls</span>
+                        <div class="flex items-center justify-between w-full px-2">
+                            <div class="flex flex-col items-center gap-1.5">
+                                <button id="dpadUp" class="dpad-btn w-11 h-11 rounded-xl bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-700 flex items-center justify-center text-base">
+                                    <i class="fas fa-chevron-up"></i>
+                                </button>
+                                <div class="flex items-center gap-2">
+                                    <button id="dpadLeft" class="dpad-btn w-11 h-11 rounded-xl bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-700 flex items-center justify-center text-base">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <button id="dpadDown" class="dpad-btn w-11 h-11 rounded-xl bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-700 flex items-center justify-center text-base">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                    <button id="dpadRight" class="dpad-btn w-11 h-11 rounded-xl bg-gray-200 dark:bg-gray-800 text-gray-800 dark:text-gray-100 border border-gray-300 dark:border-gray-700 flex items-center justify-center text-base">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button id="dpadAction" class="dpad-btn w-16 h-16 rounded-full bg-brand-500/20 text-brand-400 border-2 border-brand-500 flex items-center justify-center font-bold text-xs uppercase tracking-wider">
+                                Jump
                             </button>
                         </div>
                     </div>
@@ -262,7 +269,7 @@
                         </div>
                     </div>
 
-                    <!-- Snake Specific Customization Controls (Hidden when Pac-Man active) -->
+                    <!-- Snake Specific Customization Controls (Hidden when Pac-Man/DK active) -->
                     <div id="snakeSettingsGroup" class="hidden space-y-4 font-mono text-xs">
                         <h3 class="font-bold uppercase text-gray-500 tracking-wider">Snake Customization</h3>
 
@@ -298,7 +305,7 @@
 
                     <!-- Item Legend -->
                     <div id="itemLegendBox" class="p-4 bg-gray-50 dark:bg-gray-900/50 rounded-xl border border-gray-200 dark:border-gray-800 font-mono text-[11px] space-y-2 text-gray-600 dark:text-gray-400">
-                        <div id="legendTitle" class="font-bold uppercase tracking-wider text-gray-500 mb-1">Pac-Man Rules &amp; Elements</div>
+                        <div id="legendTitle" class="font-bold uppercase tracking-wider text-gray-500 mb-1">Pac-Man Rules & Elements</div>
                         <div id="legendItemsGrid" class="grid grid-cols-2 gap-2">
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-amber-200 inline-block"></span>
@@ -336,7 +343,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 
                 <!-- Game 1: Pac-Man -->
-                <div class="bg-white dark:bg-darkcard p-5 rounded-2xl border-2 border-brand-500 shadow-lg relative flex flex-col justify-between">
+                <div id="cardPacman" class="bg-white dark:bg-darkcard p-5 rounded-2xl border-2 border-brand-500 shadow-lg relative flex flex-col justify-between transition-all">
                     <div class="space-y-3">
                         <div class="flex justify-between items-center">
                             <span class="text-xs font-mono font-bold text-brand-500 uppercase">Available Now</span>
@@ -353,7 +360,7 @@
                 </div>
 
                 <!-- Game 2: Snake -->
-                <div class="bg-white dark:bg-darkcard p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm relative flex flex-col justify-between">
+                <div id="cardSnake" class="bg-white dark:bg-darkcard p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm relative flex flex-col justify-between transition-all">
                     <div class="space-y-3">
                         <div class="flex justify-between items-center">
                             <span class="text-xs font-mono font-bold text-brand-500 uppercase">Available Now</span>
@@ -369,20 +376,20 @@
                     </button>
                 </div>
 
-                <!-- Game 3: Brick Breaker -->
-                <div class="bg-white dark:bg-darkcard p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm relative flex flex-col justify-between opacity-75">
+                <!-- Game 3: Cyber Donkey Kong -->
+                <div id="cardDonkeyKong" class="bg-white dark:bg-darkcard p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm relative flex flex-col justify-between transition-all">
                     <div class="space-y-3">
                         <div class="flex justify-between items-center">
-                            <span class="text-xs font-mono font-bold text-gray-400 uppercase">In Development</span>
-                            <span class="p-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-400 text-lg"><i class="fas fa-cubes"></i></span>
+                            <span class="text-xs font-mono font-bold text-brand-500 uppercase">Available Now</span>
+                            <span class="p-2 rounded-xl bg-amber-500/10 text-amber-400 text-lg"><i class="fas fa-hammer"></i></span>
                         </div>
-                        <h4 class="text-lg font-bold text-gray-900 dark:text-white">Neon Brick Breaker</h4>
+                        <h4 class="text-lg font-bold text-gray-900 dark:text-white">Cyber Donkey Kong</h4>
                         <p class="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-                            Break arcade bricks with physics ball bouncing, multi-ball drops, paddle extensions, and laser power-ups.
+                            Climb slanted neon girders, leap over rolling barrels, grab power hammers, and rescue the summit!
                         </p>
                     </div>
-                    <button disabled class="mt-4 w-full py-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-400 font-mono text-xs font-bold cursor-not-allowed">
-                        Coming Soon
+                    <button onclick="switchActiveGame('donkeykong')" class="mt-4 w-full py-2 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-200 hover:bg-brand-500 hover:text-white font-mono text-xs font-bold text-center block transition-colors">
+                        Play Donkey Kong
                     </button>
                 </div>
 
@@ -411,8 +418,8 @@
     <!-- Footer -->
     <footer class="py-8 bg-gray-900 text-gray-400 font-mono text-xs border-t border-gray-800 text-center">
         <div class="max-w-7xl mx-auto px-4 space-y-2">
-            <p>Designed &amp; Engineered by <a href="index.html" class="text-brand-400 hover:underline font-bold">Ryan Hughes</a> &copy; 2026</p>
-            <p class="text-gray-500">Arcade Machine Web Engine | Built with HTML5 Canvas &amp; Tailwind CSS</p>
+            <p>Designed & Engineered by <a href="index.html" class="text-brand-400 hover:underline font-bold">Ryan Hughes</a> © 2026</p>
+            <p class="text-gray-500">Arcade Machine Web Engine | Built with HTML5 Canvas & Tailwind CSS</p>
         </div>
     </footer>
 
@@ -497,6 +504,21 @@
                     gain.gain.linearRampToValueAtTime(0.01, now + 0.08);
                     osc.start(now);
                     osc.stop(now + 0.08);
+                } else if (type === 'jump') {
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(160, now);
+                    osc.frequency.exponentialRampToValueAtTime(420, now + 0.14);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.14);
+                    osc.start(now);
+                    osc.stop(now + 0.14);
+                } else if (type === 'step') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(140, now);
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.04);
+                    osc.start(now);
+                    osc.stop(now + 0.04);
                 } else if (type === 'powerup') {
                     osc.type = 'sawtooth';
                     osc.frequency.setValueAtTime(300, now);
@@ -506,10 +528,10 @@
                     gain.gain.linearRampToValueAtTime(0.01, now + 0.25);
                     osc.start(now);
                     osc.stop(now + 0.25);
-                } else if (type === 'ghost_eat') {
+                } else if (type === 'ghost_eat' || type === 'smash') {
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(400, now);
-                    osc.frequency.linearRampToValueAtTime(800, now + 0.15);
+                    osc.frequency.linearRampToValueAtTime(850, now + 0.16);
                     gain.gain.setValueAtTime(0.2, now);
                     gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
                     osc.start(now);
@@ -545,7 +567,7 @@
         const canvas = document.getElementById("gameCanvas");
         const ctx = canvas.getContext("2d");
 
-        let activeGame = 'pacman'; // 'pacman' or 'snake'
+        let activeGame = 'pacman'; // 'pacman', 'snake', or 'donkeykong'
         let showGrid = true;
         let isRunning = false;
         let isPaused = false;
@@ -572,13 +594,17 @@
         const secondaryStatLabel = document.getElementById("secondaryStatLabel");
         const secondaryStatVal = document.getElementById("secondaryStatVal");
         const activeEffectBadge = document.getElementById("activeEffectBadge");
+        const legendTitle = document.getElementById("legendTitle");
+        const legendItemsGrid = document.getElementById("legendItemsGrid");
+
+        // Keyboard state for smooth platformer movement in Donkey Kong
+        const keysHeld = { left: false, right: false, up: false, down: false };
 
         // --- 5. PAC-MAN GAME ENGINE ---
         const PAC_COLS = 19;
         const PAC_ROWS = 21;
         let pacTileSize = 25;
 
-        // Map layout: 1 = Wall, 2 = Dot, 3 = Power Pellet, 0 = Empty, 4 = Ghost House Door
         const INITIAL_PAC_MAP = [
             [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
             [1,2,2,2,2,2,2,2,2,1,2,2,2,2,2,2,2,2,1],
@@ -633,9 +659,9 @@
             pacLives = 3;
             frightenedTimer = 0;
             ghostEatCombo = 0;
+            triggerActiveEffect("Normal Mode", "bg-gray-800 text-gray-400");
         }
 
-        // --- Updated Ghost Positions & House Timers ---
         function resetPacPositions() {
             pacman.x = 9;
             pacman.y = 16;
@@ -643,9 +669,7 @@
             pacman.nextDir = { x: 0, y: 0 };
 
             ghosts = [
-                // Blinky starts outside at (9, 8) active immediately
                 { id: 'blinky', name: 'Blinky', color: '#ef4444', x: 9, y: 8, dir: { x: 1, y: 0 }, isFrightened: false, isEaten: false, inHouse: false, exitTimer: 0, target: { x: 9, y: 16 } },
-                // Pinky, Inky, and Clyde start inside the house at row y = 10 with staggered release timers
                 { id: 'pinky',  name: 'Pinky',  color: '#ec4899', x: 9, y: 10, dir: { x: 0, y: -1 }, isFrightened: false, isEaten: false, inHouse: true, exitTimer: 40, target: { x: 9, y: 16 } },
                 { id: 'inky',   name: 'Inky',   color: '#06b6d4', x: 8, y: 10, dir: { x: 0, y: -1 }, isFrightened: false, isEaten: false, inHouse: true, exitTimer: 180, target: { x: 9, y: 16 } },
                 { id: 'clyde',  name: 'Clyde',  color: '#f97316', x: 10, y: 10, dir: { x: 0, y: -1 }, isFrightened: false, isEaten: false, inHouse: true, exitTimer: 320, target: { x: 9, y: 16 } }
@@ -653,21 +677,19 @@
         }
 
         function canMoveTo(tx, ty, allowGhostDoor = false) {
-            if (tx < 0 || tx >= PAC_COLS) return true; // Tunnels
+            if (tx < 0 || tx >= PAC_COLS) return true;
             if (ty < 0 || ty >= PAC_ROWS) return false;
             let tile = pacMap[ty][tx];
-            if (tile === 1) return false; // Wall
-            if (tile === 4 && !allowGhostDoor) return false; // Ghost House Door
+            if (tile === 1) return false;
+            if (tile === 4 && !allowGhostDoor) return false;
             return true;
         }
 
         function updatePacmanPhysics() {
-            // 1. Instant Reversal handling
             if (pacman.nextDir.x === -pacman.dir.x && pacman.nextDir.y === -pacman.dir.y && (pacman.nextDir.x || pacman.nextDir.y)) {
                 pacman.dir = { ...pacman.nextDir };
             }
 
-            // 2. Tile Center Intersection Turn Queueing
             let distToCenterX = Math.abs(pacman.x - Math.round(pacman.x));
             let distToCenterY = Math.abs(pacman.y - Math.round(pacman.y));
 
@@ -675,7 +697,6 @@
                 let rx = Math.round(pacman.x);
                 let ry = Math.round(pacman.y);
 
-                // Attempt turn if queued direction is valid
                 if (pacman.nextDir.x !== pacman.dir.x || pacman.nextDir.y !== pacman.dir.y) {
                     let tx = rx + pacman.nextDir.x;
                     let ty = ry + pacman.nextDir.y;
@@ -686,7 +707,6 @@
                     }
                 }
 
-                // Stop at wall if facing collision ahead
                 let nextX = rx + pacman.dir.x;
                 let nextY = ry + pacman.dir.y;
                 if (!canMoveTo(nextX, nextY)) {
@@ -696,36 +716,32 @@
                 }
             }
 
-            // 3. Step position
             pacman.x += pacman.dir.x * pacman.speed;
             pacman.y += pacman.dir.y * pacman.speed;
 
-            // 4. Side Tunnel Wrap-Around
             if (pacman.x < -0.5) pacman.x = PAC_COLS - 0.5;
             if (pacman.x >= PAC_COLS - 0.5) pacman.x = -0.5;
 
-            // Mouth Animation
             pacman.mouthAngle += pacman.mouthSpeed;
             if (pacman.mouthAngle > 0.45 || pacman.mouthAngle < 0.05) {
                 pacman.mouthSpeed = -pacman.mouthSpeed;
             }
 
-            // Dot & Power Pellet Eating Logic
             let currTileX = Math.round(pacman.x);
             let currTileY = Math.round(pacman.y);
 
             if (currTileX >= 0 && currTileX < PAC_COLS && currTileY >= 0 && currTileY < PAC_ROWS) {
                 let tile = pacMap[currTileY][currTileX];
-                if (tile === 2) { // Normal Dot
+                if (tile === 2) {
                     pacMap[currTileY][currTileX] = 0;
                     pacScore += 10;
                     dotsEatenCount++;
                     playSound('chomp');
-                } else if (tile === 3) { // Power Pellet
+                } else if (tile === 3) {
                     pacMap[currTileY][currTileX] = 0;
                     pacScore += 50;
                     dotsEatenCount++;
-                    frightenedTimer = 350; // ~7-8 seconds
+                    frightenedTimer = 350;
                     ghostEatCombo = 0;
                     ghosts.forEach(g => { if (!g.isEaten) g.isFrightened = true; });
                     playSound('powerup');
@@ -733,7 +749,6 @@
                 }
             }
 
-            // Level Complete check
             if (dotsEatenCount >= totalDotsInMap && totalDotsInMap > 0) {
                 showToast("Level Cleared! Reloading Maze...");
                 pacMap = INITIAL_PAC_MAP.map(row => [...row]);
@@ -748,7 +763,6 @@
             }
         }
 
-        // --- Updated Ghost Movement, Exit, and Chasing Physics ---
         function updateGhostsPhysics() {
             if (frightenedTimer > 0) {
                 frightenedTimer--;
@@ -761,15 +775,12 @@
             let blinky = ghosts.find(g => g.id === 'blinky') || ghosts[0];
 
             ghosts.forEach(g => {
-                // 1. Ghost House Exit & Bobbing Handler
                 if (g.inHouse) {
                     if (g.exitTimer > 0) {
                         g.exitTimer--;
-                        // Bob gently up and down inside the house while waiting
                         g.y = 10 + Math.sin(Date.now() / 150 + (g.id === 'pinky' ? 0 : 1)) * 0.12;
                         return;
                     } else {
-                        // Exit Sequence: Move horizontally to center (x = 9), then step UP to (y = 8)
                         let exitSpeed = 0.08;
                         if (Math.abs(g.x - 9) > 0.05) {
                             g.x += (g.x < 9 ? 1 : -1) * exitSpeed;
@@ -778,7 +789,7 @@
                             g.y -= exitSpeed;
                             if (g.y <= 8) {
                                 g.y = 8;
-                                g.inHouse = false; // Successfully exited house!
+                                g.inHouse = false;
                                 g.dir = { x: -1, y: 0 };
                             }
                         }
@@ -786,7 +797,6 @@
                     }
                 }
 
-                // 2. Eaten Ghost Returning Home
                 if (g.isEaten) {
                     let eatenSpeed = 0.22;
                     let distToCenterX = Math.abs(g.x - Math.round(g.x));
@@ -799,19 +809,16 @@
                         g.y = ry;
 
                         if (rx === 9 && ry === 8) {
-                            // Respawn inside ghost house
                             g.isEaten = false;
                             g.isFrightened = false;
                             g.inHouse = true;
-                            g.exitTimer = 30; // Brief delay before exiting again
+                            g.exitTimer = 30;
                             return;
                         }
                     }
                 }
 
-                // 3. Active Maze Pathfinding & Navigation
                 let ghostSpeed = g.isEaten ? 0.22 : (g.isFrightened ? 0.07 : 0.10);
-
                 let distToCenterX = Math.abs(g.x - Math.round(g.x));
                 let distToCenterY = Math.abs(g.y - Math.round(g.y));
 
@@ -821,7 +828,6 @@
                     g.x = rx;
                     g.y = ry;
 
-                    // Target Calculation based on individual Ghost Persona
                     if (g.isEaten) {
                         g.target = { x: 9, y: 8 };
                     } else if (g.isFrightened) {
@@ -833,33 +839,28 @@
                         let pdy = pacman.dir.y;
 
                         if (g.id === 'blinky') {
-                            // Direct Chaser
                             g.target = { x: px, y: py };
                         } else if (g.id === 'pinky') {
-                            // Interceptor (4 tiles ahead of Pac-Man)
                             g.target = { x: px + pdx * 4, y: py + pdy * 4 };
                         } else if (g.id === 'inky') {
-                            // Flanker (Vectors off Blinky and Pac-Man)
                             let pivotX = px + pdx * 2;
                             let pivotY = py + pdy * 2;
                             let bx = Math.round(blinky.x);
                             let by = Math.round(blinky.y);
                             g.target = { x: pivotX + (pivotX - bx), y: pivotY + (pivotY - by) };
                         } else if (g.id === 'clyde') {
-                            // Shy / Patrol (Chases if far, retreats if close)
                             let dist = Math.hypot(g.x - px, g.y - py);
                             g.target = dist >= 8 ? { x: px, y: py } : { x: 1, y: 19 };
                         }
                     }
 
-                    // Direction Selection
                     const possibleDirs = [
                         { x: 0, y: -1 },
                         { x: 0, y: 1 },
                         { x: -1, y: 0 },
                         { x: 1, y: 0 }
                     ].filter(d => {
-                        if (d.x === -g.dir.x && d.y === -g.dir.y) return false; // Prevent back-tracking
+                        if (d.x === -g.dir.x && d.y === -g.dir.y) return false;
                         return canMoveTo(rx + d.x, ry + d.y, g.isEaten || ry === 9);
                     });
 
@@ -878,11 +879,9 @@
                 g.x += g.dir.x * ghostSpeed;
                 g.y += g.dir.y * ghostSpeed;
 
-                // Side Tunnel Wrap
                 if (g.x < -0.5) g.x = PAC_COLS - 0.5;
                 if (g.x >= PAC_COLS - 0.5) g.x = -0.5;
 
-                // Collision with Pac-Man (Only active outside the house)
                 if (!g.inHouse) {
                     let hitDist = Math.hypot(g.x - pacman.x, g.y - pacman.y);
                     if (hitDist < 0.6) {
@@ -909,98 +908,12 @@
             });
         }
 
-            ghosts.forEach(g => {
-                let ghostSpeed = g.isEaten ? 0.22 : (g.isFrightened ? 0.07 : 0.10);
-
-                let distToCenterX = Math.abs(g.x - Math.round(g.x));
-                let distToCenterY = Math.abs(g.y - Math.round(g.y));
-
-                // AI Decision at tile center
-                if (distToCenterX <= ghostSpeed / 2 && distToCenterY <= ghostSpeed / 2) {
-                    let rx = Math.round(g.x);
-                    let ry = Math.round(g.y);
-                    g.x = rx;
-                    g.y = ry;
-
-                    // Respawn inside ghost house if eaten eyes returned home
-                    if (g.isEaten && rx === 9 && ry === 8) {
-                        g.isEaten = false;
-                        g.isFrightened = false;
-                    }
-
-                    // Target Calculation
-                    if (g.isEaten) {
-                        g.target = { x: 9, y: 8 };
-                    } else if (g.isFrightened) {
-                        g.target = { x: Math.floor(Math.random() * PAC_COLS), y: Math.floor(Math.random() * PAC_ROWS) };
-                    } else {
-                        if (g.id === 'blinky') g.target = { x: Math.round(pacman.x), y: Math.round(pacman.y) };
-                        else if (g.id === 'pinky') g.target = { x: Math.round(pacman.x) + pacman.dir.x * 4, y: Math.round(pacman.y) + pacman.dir.y * 4 };
-                        else if (g.id === 'inky') g.target = { x: Math.round(pacman.x) - pacman.dir.x * 2, y: Math.round(pacman.y) - pacman.dir.y * 2 };
-                        else g.target = { x: 2, y: 19 }; // Clyde scatter
-                    }
-
-                    // Evaluate possible direction choices (no 180 reverses unless trapped)
-                    const possibleDirs = [
-                        { x: 0, y: -1 },
-                        { x: 0, y: 1 },
-                        { x: -1, y: 0 },
-                        { x: 1, y: 0 }
-                    ].filter(d => {
-                        if (d.x === -g.dir.x && d.y === -g.dir.y) return false; // Prevent back-track
-                        return canMoveTo(rx + d.x, ry + d.y, g.isEaten || ry === 9);
-                    });
-
-                    if (possibleDirs.length > 0) {
-                        // Pick direction that minimizes distance to target
-                        possibleDirs.sort((a, b) => {
-                            let distA = Math.hypot((rx + a.x) - g.target.x, (ry + a.y) - g.target.y);
-                            let distB = Math.hypot((rx + b.x) - g.target.x, (ry + b.y) - g.target.y);
-                            return distA - distB;
-                        });
-                        g.dir = possibleDirs[0];
-                    } else {
-                        // Dead end: forced reverse
-                        g.dir = { x: -g.dir.x, y: -g.dir.y };
-                    }
-                }
-
-                g.x += g.dir.x * ghostSpeed;
-                g.y += g.dir.y * ghostSpeed;
-
-                // Collision with Pac-Man
-                let hitDist = Math.hypot(g.x - pacman.x, g.y - pacman.y);
-                if (hitDist < 0.6) {
-                    if (g.isFrightened && !g.isEaten) {
-                        g.isEaten = true;
-                        g.isFrightened = false;
-                        ghostEatCombo++;
-                        let points = Math.pow(2, ghostEatCombo) * 100;
-                        pacScore += points;
-                        playSound('ghost_eat');
-                        showToast(`Ate ${g.name}! +${points} pts!`);
-                    } else if (!g.isFrightened && !g.isEaten) {
-                        // Pac-Man hit by ghost
-                        pacLives--;
-                        playSound('die');
-                        if (pacLives <= 0) {
-                            gameOver();
-                        } else {
-                            showToast(`Hit by ${g.name}! ${pacLives} Lives Left`);
-                            resetPacPositions();
-                        }
-                    }
-                }
-            });
-        
-
         function drawPacmanGame() {
             ctx.fillStyle = "#030712";
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
             pacTileSize = canvas.width / PAC_COLS;
 
-            // 1. Grid lines
             if (showGrid) {
                 ctx.strokeStyle = "rgba(255, 255, 255, 0.05)";
                 ctx.lineWidth = 1;
@@ -1012,14 +925,13 @@
                 }
             }
 
-            // 2. Draw Maze
             for (let r = 0; r < PAC_ROWS; r++) {
                 for (let c = 0; c < PAC_COLS; c++) {
                     let tile = pacMap[r][c];
                     let x = c * pacTileSize;
                     let y = r * pacTileSize;
 
-                    if (tile === 1) { // Blue neon wall
+                    if (tile === 1) {
                         ctx.fillStyle = "#1e3a8a";
                         ctx.strokeStyle = "#3b82f6";
                         ctx.lineWidth = 2;
@@ -1027,15 +939,15 @@
                         ctx.roundRect(x + 2, y + 2, pacTileSize - 4, pacTileSize - 4, 4);
                         ctx.fill();
                         ctx.stroke();
-                    } else if (tile === 4) { // Ghost door
+                    } else if (tile === 4) {
                         ctx.fillStyle = "#ec4899";
                         ctx.fillRect(x, y + pacTileSize/2 - 2, pacTileSize, 4);
-                    } else if (tile === 2) { // Dot
+                    } else if (tile === 2) {
                         ctx.fillStyle = "#fef08a";
                         ctx.beginPath();
                         ctx.arc(x + pacTileSize / 2, y + pacTileSize / 2, 3, 0, Math.PI * 2);
                         ctx.fill();
-                    } else if (tile === 3) { // Power Pellet
+                    } else if (tile === 3) {
                         ctx.fillStyle = "#facc15";
                         ctx.shadowColor = "#facc15";
                         ctx.shadowBlur = 8;
@@ -1047,7 +959,6 @@
                 }
             }
 
-            // 3. Draw Pac-Man
             ctx.save();
             let pacCenterX = pacman.x * pacTileSize + pacTileSize / 2;
             let pacCenterY = pacman.y * pacTileSize + pacTileSize / 2;
@@ -1066,14 +977,13 @@
             ctx.fill();
             ctx.restore();
 
-            // 4. Draw Ghosts
             ghosts.forEach(g => {
                 let gx = g.x * pacTileSize + pacTileSize / 2;
                 let gy = g.y * pacTileSize + pacTileSize / 2;
                 let radius = (pacTileSize / 2) - 2;
 
                 ctx.save();
-                if (g.isEaten) { // Eyes returning
+                if (g.isEaten) {
                     ctx.fillStyle = "#ffffff";
                     ctx.beginPath(); ctx.arc(gx - 4, gy - 2, 3, 0, Math.PI * 2); ctx.fill();
                     ctx.beginPath(); ctx.arc(gx + 4, gy - 2, 3, 0, Math.PI * 2); ctx.fill();
@@ -1085,7 +995,6 @@
                     ctx.shadowColor = ctx.fillStyle;
                     ctx.shadowBlur = 8;
 
-                    // Ghost head & body
                     ctx.beginPath();
                     ctx.arc(gx, gy - 2, radius, Math.PI, 0, false);
                     ctx.lineTo(gx + radius, gy + radius);
@@ -1093,7 +1002,6 @@
                     ctx.closePath();
                     ctx.fill();
 
-                    // Eyes
                     ctx.fillStyle = "#ffffff";
                     ctx.beginPath(); ctx.arc(gx - 4, gy - 3, 3, 0, Math.PI * 2); ctx.fill();
                     ctx.beginPath(); ctx.arc(gx + 4, gy - 3, 3, 0, Math.PI * 2); ctx.fill();
@@ -1119,7 +1027,6 @@
         let snakeMode = 'classic';
         let snakeSpeed = 100;
         let snakeObstacles = [];
-        let snakeParticles = [];
 
         function initSnakeGame() {
             snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
@@ -1127,7 +1034,7 @@
             snakeNextDir = { x: 1, y: 0 };
             snakeScore = 0;
             applesEaten = 0;
-            snakeParticles = [];
+            triggerActiveEffect("Normal Mode", "bg-gray-800 text-gray-400");
 
             snakeObstacles = [];
             if (snakeMode === 'maze') {
@@ -1239,7 +1146,6 @@
                 ctx.fill();
             });
 
-            // Draw Food
             ctx.save();
             ctx.fillStyle = snakeFood.type === 'gold' ? "#facc15" : (snakeFood.type === 'speed' ? "#06b6d4" : (snakeFood.type === 'shrink' ? "#a855f7" : "#ef4444"));
             ctx.shadowColor = ctx.fillStyle;
@@ -1249,7 +1155,6 @@
             ctx.fill();
             ctx.restore();
 
-            // Draw Snake
             snake.forEach((s, idx) => {
                 ctx.save();
                 ctx.fillStyle = idx === 0 ? "#4ade80" : `rgba(34, 197, 94, ${Math.max(0.3, 1 - (idx / snake.length) * 0.6)})`;
@@ -1261,7 +1166,563 @@
             });
         }
 
-        // --- 7. MASTER GAME LOOP & SWITCHER ---
+        // --- 7. CYBER DONKEY KONG GAME ENGINE ---
+        // Canvas size: 475 x 525
+        let dkScore = 0;
+        let dkHighScore = parseInt(localStorage.getItem("arcade_dk_highscore")) || 0;
+        let dkLives = 3;
+        let dkLevel = 1;
+        let dkSpawnTimer = 0;
+        let dkHammerTimer = 0;
+        let dkKongAnimTimer = 0;
+        let dkBarrels = [];
+        let dkHammers = [];
+        let dkFloatingTexts = [];
+
+        // Slanted girder levels (x1, y1 -> x2, y2)
+        const DK_GIRDERS = [
+            { id: 0, x1: 15,  y1: 495, x2: 460, y2: 482, dir: 1 },   // Bottom tier (slopes slightly down-left)
+            { id: 1, x1: 15,  y1: 400, x2: 425, y2: 416, dir: -1 },  // Tier 2 (slopes down-right)
+            { id: 2, x1: 50,  y1: 332, x2: 460, y2: 316, dir: 1 },   // Tier 3 (slopes down-left)
+            { id: 3, x1: 15,  y1: 234, x2: 425, y2: 250, dir: -1 },  // Tier 4 (slopes down-right)
+            { id: 4, x1: 50,  y1: 166, x2: 460, y2: 150, dir: 1 },   // Tier 5 (Kong platform, slopes down-left)
+            { id: 5, x1: 175, y1: 86,  x2: 295, y2: 86,  dir: 0 }    // Top goal platform
+        ];
+
+        // Ladders connecting tiers
+        const DK_LADDERS = [
+            { x: 390, topY: 414, bottomY: 485 }, // Tier 0 -> 1
+            { x: 95,  topY: 330, bottomY: 403 }, // Tier 1 -> 2
+            { x: 245, topY: 324, bottomY: 409 }, // Tier 1 -> 2 (mid)
+            { x: 385, topY: 248, bottomY: 319 }, // Tier 2 -> 3
+            { x: 110, topY: 164, bottomY: 238 }, // Tier 3 -> 4
+            { x: 265, topY: 86,  bottomY: 158 }  // Tier 4 -> Goal
+        ];
+
+        let dkPlayer = {
+            x: 55, y: 493, vx: 0, vy: 0,
+            w: 18, h: 24,
+            onGround: true, onLadder: false,
+            facing: 1, walkFrame: 0
+        };
+
+        function getGirderYAt(girder, x) {
+            let t = (x - girder.x1) / (girder.x2 - girder.x1);
+            t = Math.max(0, Math.min(1, t));
+            return girder.y1 + t * (girder.y2 - girder.y1);
+        }
+
+        function initDonkeyKongGame() {
+            dkScore = 0;
+            dkLives = 3;
+            dkLevel = 1;
+            resetDkStage(true);
+        }
+
+        function resetDkStage(resetPickups = false) {
+            dkPlayer.x = 55;
+            dkPlayer.y = getGirderYAt(DK_GIRDERS[0], 55);
+            dkPlayer.vx = 0;
+            dkPlayer.vy = 0;
+            dkPlayer.onGround = true;
+            dkPlayer.onLadder = false;
+            dkPlayer.facing = 1;
+
+            dkBarrels = [];
+            dkFloatingTexts = [];
+            dkHammerTimer = 0;
+            dkSpawnTimer = 35;
+            triggerActiveEffect("Reach the Summit!", "bg-gray-800 text-gray-400");
+
+            if (resetPickups) {
+                dkHammers = [
+                    { x: 65, y: 375, collected: false },
+                    { x: 390, y: 215, collected: false }
+                ];
+            }
+        }
+
+        function triggerDkJump() {
+            if (activeGame !== 'donkeykong' || !isRunning || isPaused) return;
+            if (dkPlayer.onGround && !dkPlayer.onLadder && dkHammerTimer <= 0) {
+                dkPlayer.vy = -6.8;
+                dkPlayer.onGround = false;
+                playSound('jump');
+            }
+        }
+
+        function addDkFloatingText(x, y, text, color = "#facc15") {
+            dkFloatingTexts.push({ x, y, text, color, life: 45 });
+        }
+
+        function updateDonkeyKongPhysics() {
+            const speed = 2.7;
+            const climbSpeed = 2.1;
+            const gravity = 0.36;
+
+            if (dkHammerTimer > 0) {
+                dkHammerTimer--;
+                if (dkHammerTimer === 0) {
+                    triggerActiveEffect("Normal Mode", "bg-gray-800 text-gray-400");
+                }
+            }
+
+            // 1. Check Ladder Overlap
+            let activeLadder = DK_LADDERS.find(l =>
+                Math.abs(dkPlayer.x - l.x) < 13 &&
+                dkPlayer.y >= l.topY - 4 &&
+                dkPlayer.y <= l.bottomY + 6
+            );
+
+            // Enter climbing state
+            if (activeLadder && dkHammerTimer <= 0 && (keysHeld.up || keysHeld.down)) {
+                if (keysHeld.up && dkPlayer.y > activeLadder.topY) {
+                    dkPlayer.onLadder = true;
+                    dkPlayer.onGround = false;
+                    dkPlayer.vx = 0;
+                    dkPlayer.vy = 0;
+                    dkPlayer.x += (activeLadder.x - dkPlayer.x) * 0.35;
+                } else if (keysHeld.down && dkPlayer.y < activeLadder.bottomY) {
+                    dkPlayer.onLadder = true;
+                    dkPlayer.onGround = false;
+                    dkPlayer.vx = 0;
+                    dkPlayer.vy = 0;
+                    dkPlayer.x += (activeLadder.x - dkPlayer.x) * 0.35;
+                }
+            }
+
+            // 2. Player Movement
+            if (dkPlayer.onLadder) {
+                if (keysHeld.up) {
+                    dkPlayer.y -= climbSpeed;
+                    dkPlayer.walkFrame += 0.2;
+                } else if (keysHeld.down) {
+                    dkPlayer.y += climbSpeed;
+                    dkPlayer.walkFrame += 0.2;
+                }
+
+                // Exit ladder at top or bottom
+                if (!activeLadder || dkPlayer.y <= activeLadder.topY) {
+                    if (activeLadder) dkPlayer.y = activeLadder.topY;
+                    dkPlayer.onLadder = false;
+                    dkPlayer.onGround = true;
+                } else if (dkPlayer.y >= activeLadder.bottomY) {
+                    dkPlayer.y = activeLadder.bottomY;
+                    dkPlayer.onLadder = false;
+                    dkPlayer.onGround = true;
+                }
+            } else {
+                // Horizontal movement
+                if (keysHeld.left) {
+                    dkPlayer.vx = -speed;
+                    dkPlayer.facing = -1;
+                    dkPlayer.walkFrame += 0.25;
+                } else if (keysHeld.right) {
+                    dkPlayer.vx = speed;
+                    dkPlayer.facing = 1;
+                    dkPlayer.walkFrame += 0.25;
+                } else {
+                    dkPlayer.vx = 0;
+                }
+
+                let prevY = dkPlayer.y;
+                dkPlayer.x += dkPlayer.vx;
+                dkPlayer.x = Math.max(18, Math.min(canvas.width - 18, dkPlayer.x));
+
+                if (!dkPlayer.onGround) {
+                    dkPlayer.vy += gravity;
+                    dkPlayer.y += dkPlayer.vy;
+                }
+
+                // Girder ground snap & landing collision
+                let landed = false;
+                for (let g of DK_GIRDERS) {
+                    if (dkPlayer.x >= g.x1 - 4 && dkPlayer.x <= g.x2 + 4) {
+                        let surfaceY = getGirderYAt(g, dkPlayer.x);
+                        if (dkPlayer.onGround && Math.abs(prevY - surfaceY) <= 10) {
+                            dkPlayer.y = surfaceY;
+                            landed = true;
+                            break;
+                        } else if (!dkPlayer.onGround && dkPlayer.vy >= 0 && prevY <= surfaceY + 4 && dkPlayer.y >= surfaceY) {
+                            dkPlayer.y = surfaceY;
+                            dkPlayer.vy = 0;
+                            landed = true;
+                            break;
+                        }
+                    }
+                }
+                dkPlayer.onGround = landed;
+            }
+
+            // 3. Hammer Pickup Check
+            dkHammers.forEach(h => {
+                if (!h.collected && Math.hypot(dkPlayer.x - h.x, (dkPlayer.y - 12) - h.y) < 22) {
+                    h.collected = true;
+                    dkHammerTimer = 260; // ~6.5 seconds
+                    dkPlayer.onLadder = false;
+                    playSound('powerup');
+                    triggerActiveEffect("POWER HAMMER ACTIVE!", "bg-amber-500/20 text-amber-400 border border-amber-500/30");
+                    showToast("Hammer Equipped! Smash Barrels!");
+                }
+            });
+
+            // 4. Win Condition (Reaching top goal platform)
+            let goalGirder = DK_GIRDERS[5];
+            if (dkPlayer.onGround && dkPlayer.y <= goalGirder.y1 + 4 && dkPlayer.x >= goalGirder.x1 && dkPlayer.x <= goalGirder.x2) {
+                let stageBonus = 1000 * dkLevel;
+                dkScore += stageBonus;
+                dkLevel++;
+                playSound('powerup');
+                showToast(`Stage Clear! +${stageBonus} pts! Level ${dkLevel}`);
+                resetDkStage(true);
+                return;
+            }
+
+            // 5. Barrel Spawning
+            dkSpawnTimer--;
+            if (dkSpawnTimer <= 0) {
+                dkKongAnimTimer = 18;
+                let baseSpeed = Math.min(3.8, 2.1 + (dkLevel - 1) * 0.3);
+                dkBarrels.push({
+                    x: 105,
+                    y: getGirderYAt(DK_GIRDERS[4], 105),
+                    tier: 4,
+                    dir: 1,
+                    speed: baseSpeed,
+                    falling: false,
+                    vy: 0,
+                    rot: 0,
+                    scoredJump: false
+                });
+                dkSpawnTimer = Math.max(55, 115 - (dkLevel - 1) * 12);
+            }
+            if (dkKongAnimTimer > 0) dkKongAnimTimer--;
+
+            // 6. Update Barrels
+            for (let i = dkBarrels.length - 1; i >= 0; i--) {
+                let b = dkBarrels[i];
+                b.rot += b.dir * 0.16;
+
+                if (b.falling) {
+                    b.vy += 0.32;
+                    b.y += b.vy;
+                    if (b.tier >= 0) {
+                        let targetG = DK_GIRDERS[b.tier];
+                        let targetY = getGirderYAt(targetG, b.x);
+                        if (b.y >= targetY) {
+                            b.y = targetY;
+                            b.vy = 0;
+                            b.falling = false;
+                            b.dir = b.tier % 2 === 0 ? 1 : -1;
+                        }
+                    } else if (b.y > canvas.height + 20) {
+                        dkBarrels.splice(i, 1);
+                        continue;
+                    }
+                } else {
+                    let g = DK_GIRDERS[b.tier];
+                    b.x += b.dir * b.speed;
+                    b.y = getGirderYAt(g, b.x);
+
+                    // Chance to drop down a ladder when passing over it
+                    if (b.tier > 0) {
+                        for (let l of DK_LADDERS) {
+                            if (Math.abs(l.topY - b.y) < 12 && Math.abs(b.x - l.x) < 3) {
+                                if (Math.random() < 0.28) {
+                                    b.x = l.x;
+                                    b.falling = true;
+                                    b.tier--;
+                                    b.vy = 1.5;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+
+                    // Drop off girder edge to next tier
+                    if (!b.falling) {
+                        if ((b.dir === 1 && b.x > g.x2 + 4) || (b.dir === -1 && b.x < g.x1 - 4)) {
+                            b.falling = true;
+                            b.tier--;
+                            b.vy = 1;
+                        }
+                    }
+                }
+
+                // Check Hammer Smash Collision
+                if (dkHammerTimer > 0) {
+                    let hammerX = dkPlayer.x + dkPlayer.facing * 20;
+                    let hammerY = dkPlayer.y - 12;
+                    if (Math.hypot(b.x - hammerX, (b.y - 8) - hammerY) < 24 || Math.hypot(b.x - dkPlayer.x, (b.y - 8) - (dkPlayer.y - 12)) < 22) {
+                        dkScore += 300;
+                        playSound('smash');
+                        addDkFloatingText(b.x, b.y - 16, "+300", "#f59e0b");
+                        dkBarrels.splice(i, 1);
+                        continue;
+                    }
+                }
+
+                // Check Jump-Over Bonus (+100 pts)
+                if (!b.scoredJump && !dkPlayer.onGround && !dkPlayer.onLadder) {
+                    if (Math.abs(b.x - dkPlayer.x) < 14 && (b.y - 8) > dkPlayer.y && (b.y - 8) - dkPlayer.y < 52) {
+                        b.scoredJump = true;
+                        dkScore += 100;
+                        playSound('eat');
+                        addDkFloatingText(dkPlayer.x, dkPlayer.y - 28, "+100", "#4ade80");
+                    }
+                }
+
+                // Check Player Hit Collision
+                let playerCenterY = dkPlayer.y - 11;
+                let barrelCenterY = b.y - 8;
+                if (Math.hypot(b.x - dkPlayer.x, barrelCenterY - playerCenterY) < 14) {
+                    dkLives--;
+                    playSound('die');
+                    if (dkLives <= 0) {
+                        gameOver();
+                        return;
+                    } else {
+                        showToast(`Hit by Barrel! ${dkLives} Lives Left`);
+                        resetDkStage(false);
+                        return;
+                    }
+                }
+            }
+
+            // 7. Update Floating Score Popups
+            for (let i = dkFloatingTexts.length - 1; i >= 0; i--) {
+                dkFloatingTexts[i].y -= 0.7;
+                dkFloatingTexts[i].life--;
+                if (dkFloatingTexts[i].life <= 0) dkFloatingTexts.splice(i, 1);
+            }
+
+            if (dkScore > dkHighScore) {
+                dkHighScore = dkScore;
+                localStorage.setItem("arcade_dk_highscore", dkHighScore);
+                highScoreVal.textContent = dkHighScore;
+            }
+        }
+
+        function drawDonkeyKongGame() {
+            ctx.fillStyle = "#030712";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            if (showGrid) {
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.04)";
+                ctx.lineWidth = 1;
+                for (let x = 0; x <= canvas.width; x += 25) {
+                    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+                }
+                for (let y = 0; y <= canvas.height; y += 25) {
+                    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+                }
+            }
+
+            // 1. Draw Ladders
+            DK_LADDERS.forEach(l => {
+                ctx.strokeStyle = "#38bdf8";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(l.x - 8, l.topY);
+                ctx.lineTo(l.x - 8, l.bottomY);
+                ctx.moveTo(l.x + 8, l.topY);
+                ctx.lineTo(l.x + 8, l.bottomY);
+                ctx.stroke();
+
+                for (let ry = l.topY + 6; ry < l.bottomY; ry += 9) {
+                    ctx.beginPath();
+                    ctx.moveTo(l.x - 8, ry);
+                    ctx.lineTo(l.x + 8, ry);
+                    ctx.stroke();
+                }
+            });
+
+            // 2. Draw Neon Steel Girders
+            DK_GIRDERS.forEach((g, idx) => {
+                ctx.save();
+                ctx.strokeStyle = idx === 5 ? "#facc15" : "#ff007f";
+                ctx.shadowColor = idx === 5 ? "#facc15" : "#ff007f";
+                ctx.shadowBlur = 6;
+                ctx.lineWidth = 3;
+
+                // Top and bottom rails
+                ctx.beginPath();
+                ctx.moveTo(g.x1, g.y1);
+                ctx.lineTo(g.x2, g.y2);
+                ctx.moveTo(g.x1, g.y1 + 10);
+                ctx.lineTo(g.x2, g.y2 + 10);
+                ctx.stroke();
+
+                // Zig-zag truss struts
+                ctx.lineWidth = 1.5;
+                let steps = Math.floor((g.x2 - g.x1) / 16);
+                ctx.beginPath();
+                for (let s = 0; s <= steps; s++) {
+                    let sx = g.x1 + s * 16;
+                    let sy = getGirderYAt(g, sx);
+                    if (s === 0) ctx.moveTo(sx, sy + 10);
+                    else ctx.lineTo(sx, sy + (s % 2 === 0 ? 10 : 0));
+                }
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            // 3. Draw Summit Goal Beacon & Stacked Barrels
+            ctx.save();
+            // Goal Flag / Core at top platform
+            ctx.fillStyle = "#facc15";
+            ctx.shadowColor = "#facc15";
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            ctx.arc(215, 70, 9, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#fef08a";
+            ctx.font = "bold 9px 'Fira Code', monospace";
+            ctx.fillText("GOAL", 204, 54);
+            ctx.restore();
+
+            // Stacked barrels beside Kong
+            for (let row = 0; row < 2; row++) {
+                for (let col = 0; col < 2; col++) {
+                    let bx = 26 + col * 16;
+                    let by = 148 - row * 18;
+                    ctx.fillStyle = "#b45309";
+                    ctx.strokeStyle = "#f59e0b";
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.roundRect(bx, by, 14, 17, 3);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+            }
+
+            // 4. Draw Cyber Kong Boss
+            let kx = 76;
+            let ky = getGirderYAt(DK_GIRDERS[4], kx);
+            ctx.save();
+            ctx.fillStyle = "#92400e";
+            ctx.strokeStyle = "#f97316";
+            ctx.lineWidth = 2;
+            // Torso
+            ctx.beginPath();
+            ctx.roundRect(kx - 16, ky - 36, 32, 28, 6);
+            ctx.fill();
+            ctx.stroke();
+            // Head
+            ctx.beginPath();
+            ctx.roundRect(kx - 11, ky - 48, 22, 14, 4);
+            ctx.fill();
+            ctx.stroke();
+            // Glowing Neon Eyes
+            ctx.fillStyle = "#00f0ff";
+            ctx.fillRect(kx - 6, ky - 44, 4, 4);
+            ctx.fillRect(kx + 2, ky - 44, 4, 4);
+            // Arms (animated when throwing barrel)
+            let armOffset = dkKongAnimTimer > 0 ? -8 : 0;
+            ctx.fillStyle = "#78350f";
+            ctx.fillRect(kx - 22, ky - 32 + armOffset, 6, 22);
+            ctx.fillRect(kx + 16, ky - 32 - armOffset, 6, 22);
+            // Legs
+            ctx.fillRect(kx - 13, ky - 8, 9, 8);
+            ctx.fillRect(kx + 4, ky - 8, 9, 8);
+            ctx.restore();
+
+            // 5. Draw Collectible Power Hammers
+            dkHammers.forEach(h => {
+                if (h.collected) return;
+                ctx.save();
+                ctx.translate(h.x, h.y + Math.sin(Date.now() / 180) * 2);
+                ctx.fillStyle = "#d97706";
+                ctx.fillRect(-2, -2, 4, 14);
+                ctx.fillStyle = "#00f0ff";
+                ctx.shadowColor = "#00f0ff";
+                ctx.shadowBlur = 8;
+                ctx.fillRect(-8, -8, 16, 8);
+                ctx.restore();
+            });
+
+            // 6. Draw Rolling Barrels
+            dkBarrels.forEach(b => {
+                ctx.save();
+                ctx.translate(b.x, b.y - 8);
+                ctx.rotate(b.rot);
+                ctx.fillStyle = "#d97706";
+                ctx.strokeStyle = "#fde047";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(0, 0, 8, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+
+                // Cross-spokes to visualize rolling rotation
+                ctx.beginPath();
+                ctx.moveTo(-6, 0); ctx.lineTo(6, 0);
+                ctx.moveTo(0, -6); ctx.lineTo(0, 6);
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            // 7. Draw Player (Jumpman)
+            ctx.save();
+            ctx.translate(dkPlayer.x, dkPlayer.y);
+
+            // Body & Overalls
+            ctx.fillStyle = "#ef4444"; // Red shirt
+            ctx.fillRect(-6, -18, 12, 10);
+            ctx.fillStyle = "#3b82f6"; // Blue overalls
+            ctx.fillRect(-6, -12, 12, 7);
+
+            // Animated Legs
+            let legSwing = (dkPlayer.vx !== 0 || dkPlayer.onLadder) ? Math.sin(dkPlayer.walkFrame * 3) * 3 : 0;
+            ctx.fillStyle = "#2563eb";
+            ctx.fillRect(-5, -5, 4, 5 + legSwing * 0.4);
+            ctx.fillRect(1, -5, 4, 5 - legSwing * 0.4);
+
+            // Head & Cap
+            ctx.fillStyle = "#fde68a";
+            ctx.beginPath();
+            ctx.arc(0, -21, 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#ef4444";
+            ctx.fillRect(-5, -26, 10, 3);
+            ctx.fillRect(dkPlayer.facing === 1 ? 0 : -7, -24, 7, 2);
+
+            // Active Swinging Hammer
+            if (dkHammerTimer > 0) {
+                let swingUp = Math.floor(Date.now() / 110) % 2 === 0;
+                ctx.save();
+                if (swingUp) {
+                    ctx.translate(0, -28);
+                    ctx.fillStyle = "#d97706";
+                    ctx.fillRect(-2, -10, 4, 12);
+                    ctx.fillStyle = "#00f0ff";
+                    ctx.shadowColor = "#00f0ff";
+                    ctx.shadowBlur = 10;
+                    ctx.fillRect(-8, -16, 16, 7);
+                } else {
+                    ctx.translate(dkPlayer.facing * 18, -12);
+                    ctx.fillStyle = "#d97706";
+                    ctx.fillRect(-6, -2, 12, 4);
+                    ctx.fillStyle = "#00f0ff";
+                    ctx.shadowColor = "#00f0ff";
+                    ctx.shadowBlur = 10;
+                    ctx.fillRect(dkPlayer.facing === 1 ? 4 : -11, -8, 7, 16);
+                }
+                ctx.restore();
+            }
+            ctx.restore();
+
+            // 8. Draw Floating Score Texts
+            dkFloatingTexts.forEach(ft => {
+                ctx.save();
+                ctx.fillStyle = ft.color;
+                ctx.font = "bold 11px 'Fira Code', monospace";
+                ctx.fillText(ft.text, ft.x - 14, ft.y);
+                ctx.restore();
+            });
+        }
+
+        // --- 8. MASTER GAME LOOP & SWITCHER ---
         function masterTick() {
             if (!isRunning || isPaused) return;
 
@@ -1272,6 +1733,9 @@
             } else if (activeGame === 'snake') {
                 updateSnakePhysics();
                 drawSnakeGame();
+            } else if (activeGame === 'donkeykong') {
+                updateDonkeyKongPhysics();
+                drawDonkeyKongGame();
             }
 
             syncDashboardUI();
@@ -1283,11 +1747,16 @@
                 highScoreVal.textContent = pacHighScore;
                 secondaryStatLabel.textContent = "Lives Remaining";
                 secondaryStatVal.textContent = "❤️".repeat(Math.max(0, pacLives));
-            } else {
+            } else if (activeGame === 'snake') {
                 liveScore.textContent = snakeScore.toString().padStart(4, '0');
                 highScoreVal.textContent = snakeHighScore;
                 secondaryStatLabel.textContent = "Apples Eaten";
                 secondaryStatVal.textContent = applesEaten;
+            } else if (activeGame === 'donkeykong') {
+                liveScore.textContent = dkScore.toString().padStart(4, '0');
+                highScoreVal.textContent = dkHighScore;
+                secondaryStatLabel.textContent = "Lives / Stage";
+                secondaryStatVal.textContent = `${"❤️".repeat(Math.max(0, dkLives))} L${dkLevel}`;
             }
         }
 
@@ -1301,9 +1770,13 @@
             isRunning = false;
             if (mainLoopTimer) clearInterval(mainLoopTimer);
 
-            // Tab Styles
+            // Reset tab and library card borders
             document.querySelectorAll(".game-tab-btn").forEach(b => {
                 b.className = "game-tab-btn px-4 py-2.5 rounded-xl font-medium bg-gray-200 dark:bg-darkcard text-gray-600 dark:text-gray-400 hover:text-white flex items-center gap-2 transition-all";
+            });
+            ["cardPacman", "cardSnake", "cardDonkeyKong"].forEach(id => {
+                const card = document.getElementById(id);
+                if (card) card.className = "bg-white dark:bg-darkcard p-5 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm relative flex flex-col justify-between transition-all";
             });
 
             const snakeSettings = document.getElementById("snakeSettingsGroup");
@@ -1311,12 +1784,21 @@
 
             if (game === 'pacman') {
                 document.getElementById("tabPacman").className = "game-tab-btn px-4 py-2.5 rounded-xl font-bold bg-brand-500 text-white shadow-lg shadow-brand-500/20 flex items-center gap-2 transition-all";
+                document.getElementById("cardPacman").className = "bg-white dark:bg-darkcard p-5 rounded-2xl border-2 border-brand-500 shadow-lg relative flex flex-col justify-between transition-all";
                 document.getElementById("studioTitle").innerHTML = '<i class="fas fa-ghost text-yellow-400"></i> Cyber Pac-Man';
                 document.getElementById("studioDesc").textContent = 'Use Arrow Keys or WASD to navigate. Eat dots, collect power pellets, and dodge ghosts!';
                 overlayTitle.textContent = "CYBER PAC-MAN";
                 overlayIcon.className = "fas fa-ghost";
                 overlayIconBox.className = "p-3 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 text-3xl animate-bounce";
                 snakeSettings.classList.add("hidden");
+
+                legendTitle.textContent = "Pac-Man Rules & Elements";
+                legendItemsGrid.innerHTML = `
+                    <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-200 inline-block"></span><span>Pac-Dot (+10 pts)</span></div>
+                    <div class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-yellow-400 inline-block animate-pulse"></span><span>Power Pellet (+50 pts)</span></div>
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span><span>Blinky / Ghosts</span></div>
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-500 inline-block"></span><span>Frightened Ghost (+200)</span></div>
+                `;
 
                 canvas.width = 475;
                 canvas.height = 525;
@@ -1326,6 +1808,7 @@
                 drawPacmanGame();
             } else if (game === 'snake') {
                 document.getElementById("tabSnake").className = "game-tab-btn px-4 py-2.5 rounded-xl font-bold bg-brand-500 text-white shadow-lg shadow-brand-500/20 flex items-center gap-2 transition-all";
+                document.getElementById("cardSnake").className = "bg-white dark:bg-darkcard p-5 rounded-2xl border-2 border-brand-500 shadow-lg relative flex flex-col justify-between transition-all";
                 document.getElementById("studioTitle").innerHTML = '<i class="fas fa-staff-snake text-brand-500"></i> Cyber Snake Arcade';
                 document.getElementById("studioDesc").textContent = 'Use Arrow Keys or WASD to navigate. Eat apples, collect power-ups, and avoid self-collision.';
                 overlayTitle.textContent = "CYBER SNAKE";
@@ -1333,16 +1816,48 @@
                 overlayIconBox.className = "p-3 rounded-2xl bg-brand-500/10 border border-brand-500/20 text-brand-400 text-3xl animate-bounce";
                 snakeSettings.classList.remove("hidden");
 
+                legendTitle.textContent = "Snake Power-Ups & Rules";
+                legendItemsGrid.innerHTML = `
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span><span>Cyber Apple (+10 pts)</span></div>
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-yellow-400 inline-block"></span><span>Gold Apple (+30 pts)</span></div>
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span><span>Turbo Berry (+15 pts)</span></div>
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-purple-500 inline-block"></span><span>Shrink Orb (-2 Len)</span></div>
+                `;
+
                 canvas.width = 500;
                 canvas.height = 500;
                 canvasWrapper.style.aspectRatio = "1/1";
 
                 initSnakeGame();
                 drawSnakeGame();
+            } else if (game === 'donkeykong') {
+                document.getElementById("tabDonkeyKong").className = "game-tab-btn px-4 py-2.5 rounded-xl font-bold bg-brand-500 text-white shadow-lg shadow-brand-500/20 flex items-center gap-2 transition-all";
+                document.getElementById("cardDonkeyKong").className = "bg-white dark:bg-darkcard p-5 rounded-2xl border-2 border-brand-500 shadow-lg relative flex flex-col justify-between transition-all";
+                document.getElementById("studioTitle").innerHTML = '<i class="fas fa-hammer text-amber-400"></i> Cyber Donkey Kong';
+                document.getElementById("studioDesc").textContent = 'Left/Right to run, Up/Down to climb ladders, Space or Z to jump barrels!';
+                overlayTitle.textContent = "CYBER DONKEY KONG";
+                overlayIcon.className = "fas fa-hammer";
+                overlayIconBox.className = "p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-3xl animate-bounce";
+                snakeSettings.classList.add("hidden");
+
+                legendTitle.textContent = "Donkey Kong Rules & Scoring";
+                legendItemsGrid.innerHTML = `
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span><span>Jump Barrel (+100 pts)</span></div>
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-cyan-400 inline-block"></span><span>Hammer Smash (+300)</span></div>
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-sky-400 inline-block"></span><span>Up/Down: Climb Ladder</span></div>
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-yellow-400 inline-block"></span><span>Summit Goal (+1000)</span></div>
+                `;
+
+                canvas.width = 475;
+                canvas.height = 525;
+                canvasWrapper.style.aspectRatio = "19/21";
+
+                initDonkeyKongGame();
+                drawDonkeyKongGame();
             }
 
             syncDashboardUI();
-            overlaySubtext.textContent = "Press start or tap any arrow key to begin!";
+            overlaySubtext.textContent = "Press start or tap Space/Enter to begin!";
             scoreRecapBox.classList.add("hidden");
             startGameBtn.innerHTML = '<i class="fas fa-play mr-1.5"></i> Start Game';
             gameOverlay.classList.remove("hidden");
@@ -1350,7 +1865,8 @@
 
         function startGame() {
             if (activeGame === 'pacman') initPacmanGame();
-            else initSnakeGame();
+            else if (activeGame === 'snake') initSnakeGame();
+            else if (activeGame === 'donkeykong') initDonkeyKongGame();
 
             isRunning = true;
             isPaused = false;
@@ -1359,7 +1875,7 @@
             pauseIcon.className = "fas fa-pause";
 
             if (mainLoopTimer) clearInterval(mainLoopTimer);
-            let interval = activeGame === 'pacman' ? 25 : snakeSpeed;
+            let interval = activeGame === 'snake' ? snakeSpeed : 25;
             mainLoopTimer = setInterval(masterTick, interval);
         }
 
@@ -1370,9 +1886,20 @@
 
             overlayTitle.textContent = "GAME OVER";
             overlaySubtext.textContent = "Better luck next time! Try again?";
-            recapFinalScore.textContent = activeGame === 'pacman' ? pacScore : snakeScore;
-            recapSecondaryLabel.textContent = activeGame === 'pacman' ? "Dots Cleared" : "Apples Eaten";
-            recapSecondaryVal.textContent = activeGame === 'pacman' ? dotsEatenCount : applesEaten;
+
+            if (activeGame === 'pacman') {
+                recapFinalScore.textContent = pacScore;
+                recapSecondaryLabel.textContent = "Dots Cleared";
+                recapSecondaryVal.textContent = dotsEatenCount;
+            } else if (activeGame === 'snake') {
+                recapFinalScore.textContent = snakeScore;
+                recapSecondaryLabel.textContent = "Apples Eaten";
+                recapSecondaryVal.textContent = applesEaten;
+            } else if (activeGame === 'donkeykong') {
+                recapFinalScore.textContent = dkScore;
+                recapSecondaryLabel.textContent = "Stage Reached";
+                recapSecondaryVal.textContent = `Level ${dkLevel}`;
+            }
 
             scoreRecapBox.classList.remove("hidden");
             startGameBtn.innerHTML = '<i class="fas fa-rotate mr-1.5"></i> Play Again';
@@ -1397,7 +1924,7 @@
             }
         }
 
-        // --- 8. CONTROLS & EVENT LISTENERS ---
+        // --- 9. CONTROLS & EVENT LISTENERS ---
         function handleDirectionInput(dx, dy) {
             if (!isRunning) return;
             if (activeGame === 'pacman') {
@@ -1407,6 +1934,16 @@
                     snakeNextDir = { x: dx, y: dy };
                     playSound('turn');
                 }
+            } else if (activeGame === 'donkeykong') {
+                if (dx === -1) { keysHeld.left = true; keysHeld.right = false; }
+                if (dx === 1) { keysHeld.right = true; keysHeld.left = false; }
+                if (dy === -1) {
+                    let nearLadder = DK_LADDERS.some(l => Math.abs(dkPlayer.x - l.x) < 13 && dkPlayer.y >= l.topY - 4 && dkPlayer.y <= l.bottomY + 6);
+                    if (nearLadder) keysHeld.up = true;
+                    else triggerDkJump();
+                }
+                if (dy === 1) { keysHeld.down = true; }
+                setTimeout(() => { keysHeld.left = keysHeld.right = keysHeld.up = keysHeld.down = false; }, 160);
             }
         }
 
@@ -1420,6 +1957,26 @@
                 return;
             }
 
+            // Track held keys for Donkey Kong
+            if (e.code === "ArrowLeft" || e.code === "KeyA") keysHeld.left = true;
+            if (e.code === "ArrowRight" || e.code === "KeyD") keysHeld.right = true;
+            if (e.code === "ArrowUp" || e.code === "KeyW") keysHeld.up = true;
+            if (e.code === "ArrowDown" || e.code === "KeyS") keysHeld.down = true;
+
+            if (activeGame === 'donkeykong') {
+                if (e.code === "Space" || e.code === "KeyZ") {
+                    triggerDkJump();
+                    return;
+                }
+                if (e.code === "ArrowUp" || e.code === "KeyW") {
+                    let nearLadder = DK_LADDERS.some(l => Math.abs(dkPlayer.x - l.x) < 13 && dkPlayer.y >= l.topY - 4 && dkPlayer.y <= l.bottomY + 6);
+                    if (!nearLadder) triggerDkJump();
+                    return;
+                }
+                if (e.code === "KeyP") { togglePause(); return; }
+                return;
+            }
+
             switch (e.code) {
                 case "ArrowUp": case "KeyW": handleDirectionInput(0, -1); break;
                 case "ArrowDown": case "KeyS": handleDirectionInput(0, 1); break;
@@ -1429,11 +1986,36 @@
             }
         });
 
-        // D-Pad Handlers
-        document.getElementById("dpadUp").addEventListener("click", () => handleDirectionInput(0, -1));
-        document.getElementById("dpadDown").addEventListener("click", () => handleDirectionInput(0, 1));
-        document.getElementById("dpadLeft").addEventListener("click", () => handleDirectionInput(-1, 0));
-        document.getElementById("dpadRight").addEventListener("click", () => handleDirectionInput(1, 0));
+        window.addEventListener("keyup", (e) => {
+            if (e.code === "ArrowLeft" || e.code === "KeyA") keysHeld.left = false;
+            if (e.code === "ArrowRight" || e.code === "KeyD") keysHeld.right = false;
+            if (e.code === "ArrowUp" || e.code === "KeyW") keysHeld.up = false;
+            if (e.code === "ArrowDown" || e.code === "KeyS") keysHeld.down = false;
+        });
+
+        // D-Pad & Jump Button Handlers
+        function bindHoldButton(id, keyName, fallbackDx, fallbackDy) {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            btn.addEventListener("pointerdown", (e) => {
+                e.preventDefault();
+                if (activeGame === 'donkeykong') keysHeld[keyName] = true;
+                else handleDirectionInput(fallbackDx, fallbackDy);
+            });
+            btn.addEventListener("pointerup", () => { keysHeld[keyName] = false; });
+            btn.addEventListener("pointerleave", () => { keysHeld[keyName] = false; });
+        }
+
+        bindHoldButton("dpadUp", "up", 0, -1);
+        bindHoldButton("dpadDown", "down", 0, 1);
+        bindHoldButton("dpadLeft", "left", -1, 0);
+        bindHoldButton("dpadRight", "right", 1, 0);
+
+        document.getElementById("dpadAction").addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            if (activeGame === 'donkeykong') triggerDkJump();
+            else togglePause();
+        });
 
         // Touch Swipe Gestures
         let touchStartX = 0, touchStartY = 0;
@@ -1475,9 +2057,12 @@
             if (activeGame === 'pacman') {
                 localStorage.removeItem("arcade_pacman_highscore");
                 pacHighScore = 0;
-            } else {
+            } else if (activeGame === 'snake') {
                 localStorage.removeItem("arcade_snake_highscore");
                 snakeHighScore = 0;
+            } else if (activeGame === 'donkeykong') {
+                localStorage.removeItem("arcade_dk_highscore");
+                dkHighScore = 0;
             }
             syncDashboardUI();
             showToast("High score reset successfully!");
@@ -1526,7 +2111,8 @@
             showToast(showGrid ? "Alignment Grid Enabled" : "Grid Hidden");
             if (!isRunning) {
                 if (activeGame === 'pacman') drawPacmanGame();
-                else drawSnakeGame();
+                else if (activeGame === 'snake') drawSnakeGame();
+                else if (activeGame === 'donkeykong') drawDonkeyKongGame();
             }
         });
 
